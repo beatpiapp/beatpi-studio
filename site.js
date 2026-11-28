@@ -54,7 +54,7 @@ function applyLang() {
   document.querySelector('[data-i="heroes_title"]').textContent = t('heroes_title').replace('%d', KP.heroes.length);
   document.getElementById('weapons_title').textContent = t('weapons_title').replace('%d', KP.weapons.length + KP.guns.length);
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
-  stats(); zones(); captions(); heroes(); radio();
+  stats(); zones(); captions(); heroes(); radio(); shots();
 }
 for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => {
   lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) { /* (private window) */ }
@@ -88,11 +88,16 @@ function stats() {
 }
 function rail() {
   const el = document.getElementById('rail');
-  ['01_horda', '04_jefe', '03_laser', '02_cartas', '05_shin', '07_cofre', '06_campamento', '08_personajes'].forEach((p, i) => {
+  ['01_horda', '02_jefe', '03_drones', '04_sapos', '05_frenesi', '06_cartas', '08_cofre', '07_campamento'].forEach((p, i) => {
     const f = document.createElement('figure'); f.className = 'phone'; f.style.setProperty('--r', ((i % 2 ? 3 : -3) + (i % 3) - 1) + 'deg');
-    const im = document.createElement('img'); im.src = `img/${p}.jpg`; im.alt = ''; im.loading = 'lazy'; im.width = 540; im.height = 1170;
+    const im = document.createElement('img'); im.dataset.shot = p; im.alt = ''; im.loading = 'lazy'; im.width = 540; im.height = 1170;
     f.append(im); el.append(f);
   });
+  shots();
+}
+// the store pictures in the language chosen (their titles are in it): img/ (es), img/en/, img/de/
+function shots() {
+  for (const im of document.querySelectorAll('img[data-shot]')) im.src = `img/${lang === 'es' ? '' : lang + '/'}${im.dataset.shot}.jpg`;
 }
 const tiles = {};
 function tile(z) {
