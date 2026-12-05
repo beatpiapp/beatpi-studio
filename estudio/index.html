@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BeatPi</title>
-<meta name="description" content="BeatPi: estudio de juegos para móvil. KnifePi y BeatPi.">
+<meta name="description" content="BeatPi: estudio de juegos para móvil. KnifePi, TurretPi y BeatPi.">
 <meta name="theme-color" content="#0e1013">
 <link rel="icon" href="../img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +37,7 @@
 <body>
 <header class="top"><div class="wrap top-in">
   <a class="brand" href="../"><span>BEATPI</span></a>
-  <nav class="nav"><a href="../">KNIFEPI</a></nav>
+  <nav class="nav"><a href="../">KNIFEPI</a><a href="../turretpi/">TURRETPI</a></nav>
   <div class="langs" role="group" aria-label="Idioma">
     <button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="de">DE</button>
   </div>
@@ -57,14 +57,14 @@
       <div class="label"><canvas id="beatart" width="256" height="125" class="pix" style="width:100%;height:100%"></canvas></div>
       <h2>BEATPI</h2><p data-i="bp">Crea un beat y compártelo con un enlace.</p>
       <span class="pill" data-i="first">PRIMERA APP</span><div class="shine"></div></div>
-    <div class="game"><div class="ridge"></div>
-      <div class="label">???</div>
-      <h2 data-i="soon">PRÓXIMAMENTE</h2><p data-i="soon_p">El siguiente juego ya se está dibujando.</p>
-      <span class="pill" data-i="dev">EN DESARROLLO</span><div class="shine"></div></div>
+    <a class="game" href="../turretpi/"><div class="ridge"></div>
+      <div class="label" style="background-image:url(../turretpi/img/scene.jpg)"></div>
+      <h2>TURRETPI</h2><p data-i="tp">Cava trincheras, monta torretas y defiende el refugio de zombis, insectos y aliens.</p>
+      <span class="pill" data-i="soon">PRÓXIMAMENTE</span><div class="shine"></div></a>
   </section>
 </main>
 <footer class="foot"><div class="wrap foot-in">
-  <span>© 2026 BeatPi</span><a href="../knifepi/privacy/" data-i="privacy">Política de privacidad de KnifePi</a>
+  <span>© 2026 BeatPi</span><a href="../knifepi/privacy/" data-i="privacy">Política de privacidad de KnifePi</a><a href="../turretpi/privacy/" data-i="privacy_tp">Política de privacidad de TurretPi</a>
   <span><span data-i="contact">Contacto</span>: beatpi.app@gmail.com</span>
 </div></footer>
 <script>
@@ -75,9 +75,10 @@
     live: ['EN GOOGLE PLAY', 'ON GOOGLE PLAY', 'BEI GOOGLE PLAY'],
     bp: ['Crea un beat y compártelo con un enlace.', 'Make a beat and share it with a link.', 'Bau einen Beat und teile ihn per Link.'],
     first: ['PRIMERA APP', 'FIRST APP', 'ERSTE APP'],
-    soon: ['PRÓXIMAMENTE', 'COMING SOON', 'DEMNÄCHST'], soon_p: ['El siguiente juego ya se está dibujando.', 'The next game is already being drawn.', 'Das nächste Spiel wird schon gezeichnet.'],
-    dev: ['EN DESARROLLO', 'IN DEVELOPMENT', 'IN ENTWICKLUNG'],
+    soon: ['PRÓXIMAMENTE', 'COMING SOON', 'DEMNÄCHST'],
+    tp: ['Cava trincheras, monta torretas y defiende el refugio de zombis, insectos y aliens.', 'Dig trenches, build turrets and defend the shelter from zombies, bugs and aliens.', 'Grab Gräben, bau Geschütztürme und verteidige den Unterschlupf gegen Zombies, Insekten und Aliens.'],
     privacy: ['Política de privacidad de KnifePi', 'KnifePi privacy policy', 'Datenschutzerklärung von KnifePi'],
+    privacy_tp: ['Política de privacidad de TurretPi', 'TurretPi privacy policy', 'Datenschutzerklärung von TurretPi'],
     contact: ['Contacto', 'Contact', 'Kontakt'],
   };
   const LANGS = ['es', 'en', 'de'];

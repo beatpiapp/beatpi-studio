@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TurretPi</title>
+<meta name="description" content="TurretPi: Zombie Tower Defense. Cava trincheras, monta torretas y defiende el refugio de zombis, insectos y aliens. Juego para Android de BeatPi.">
+<meta property="og:title" content="TurretPi: Zombie Tower Defense">
+<meta property="og:description" content="Cava trincheras, monta torretas y defiende el refugio de zombis, insectos y aliens.">
+<meta property="og:image" content="https://beatpi.app/turretpi/img/scene.jpg">
+<meta name="theme-color" content="#0e1013">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="../site.css?v=1de3ff9f">
+<style>
+  .t-hero { position: relative; overflow: hidden; border-bottom: 4px solid var(--slab); background: #23262b url(img/scene.jpg) center/cover; image-rendering: pixelated; }
+  .t-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,16,19,.55), rgba(14,16,19,.92) 85%); }
+  .t-hero .wrap { position: relative; padding-block: clamp(60px, 12vw, 120px) 40px; }
+  .t-logo { font: clamp(34px, 8.5vw, 80px)/1 var(--f-pixel); color: var(--amber); margin: 0; letter-spacing: 2px;
+    text-shadow: 0 4px 0 var(--amber-d), 0 8px 0 var(--slab), 7px 7px 0 rgba(184,36,42,.6); }
+  .t-kicker { font: 700 clamp(13px, 2.4vw, 18px) var(--f-label); letter-spacing: 3px; color: var(--rot); margin: 18px 0 0; text-shadow: 2px 2px 0 var(--slab); }
+  .t-hero .hero-sub { max-width: 40ch; }
+  .soon { display: inline-flex; align-items: center; font: 11px/1.4 var(--f-pixel); color: var(--ink); background: var(--rot); padding: 12px 16px 16px;
+    box-shadow: inset 0 -5px 0 #4f8a28, 0 0 0 2px var(--slab); }
+  .feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; padding-bottom: 60px; }
+  .feat { background: var(--panel); border: 3px solid var(--slab); box-shadow: inset 0 -4px 0 var(--slab); padding: 16px 16px 18px; min-width: 0; }
+  .feat h3 { margin: 0 0 8px; font: 11px/1.5 var(--f-pixel); color: var(--gold); overflow-wrap: anywhere; }
+  .feat p { margin: 0; color: var(--muted); font-size: 15px; }
+  .t-zones { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; padding-bottom: 60px; counter-reset: z; }
+  .t-zones li { list-style: none; background: var(--panel); border: 3px solid var(--slab); padding: 12px 12px 14px; min-width: 0; }
+  .t-zones li::before { counter-increment: z; content: counter(z); display: block; font: 20px var(--f-pixel); color: var(--amber); margin-bottom: 8px; }
+  .t-zones li:last-child { border-color: var(--blood); } .t-zones li:last-child::before { color: var(--blood); }
+  .t-zones span { font: 700 13px/1.3 var(--f-label); letter-spacing: 1px; overflow-wrap: anywhere; }
+  .t-zones { padding-left: 0; margin: 0; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="#"><img src="img/icon.png" alt="" width="28" height="28"><span>TURRETPI</span></a>
+  <nav class="nav">
+    <a href="#juego" data-i="nav_game">EL JUEGO</a><a href="#zonas" data-i="nav_zones">ZONAS</a>
+    <a href="../estudio/" data-i="nav_studio">ESTUDIO</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Idioma">
+    <button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="de">DE</button>
+  </div>
+</div></header>
+
+<main>
+<section class="t-hero">
+  <div class="wrap">
+    <h1 class="t-logo">TURRETPI</h1>
+    <p class="t-kicker">ZOMBIE TOWER DEFENSE</p>
+    <p class="hero-sub" data-i="tagline">Cava trincheras, monta torretas y defiende el refugio de zombis, insectos y aliens.</p>
+    <div class="ctas">
+      <span class="soon" data-i="soon">PRÓXIMAMENTE EN GOOGLE PLAY</span>
+      <a class="btn ghost" href="#juego" data-i="see">VER EL JUEGO</a>
+    </div>
+  </div>
+</section>
+<div class="stats">
+  <div><b>7</b><span data-i="s_zones">ZONAS</span></div>
+  <div><b>28</b><span data-i="s_levels">NIVELES</span></div>
+  <div><b>7</b><span data-i="s_turrets">TORRETAS</span></div>
+  <div><b>7</b><span data-i="s_bosses">JEFES</span></div>
+</div>
+
+<section class="wrap shots" aria-label="Capturas">
+  <div class="rail">
+    <figure class="phone" style="--r:-3deg"><img src="img/01_bosque.jpg" alt="" width="540" height="1170" loading="lazy"></figure>
+    <figure class="phone" style="--r:2deg"><img src="img/02_racha.jpg" alt="" width="540" height="1170" loading="lazy"></figure>
+    <figure class="phone" style="--r:-1deg"><img src="img/03_torretas.jpg" alt="" width="540" height="1170" loading="lazy"></figure>
+    <figure class="phone" style="--r:3deg"><img src="img/04_laboratorio.jpg" alt="" width="540" height="1170" loading="lazy"></figure>
+    <figure class="phone" style="--r:-2deg"><img src="img/05_zona_cero.jpg" alt="" width="540" height="1170" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="wrap" id="juego">
+  <p class="eyebrow center" data-i="game_eyebrow">LA PUERTA NO PUEDE CAER</p>
+  <h2 class="big center" data-i="game_title">DEFIENDE EL REFUGIO</h2>
+  <div class="feats">
+    <div class="feat"><h3 data-i="f1_t">7 TORRETAS, 2 RAMAS CADA UNA</h3><p data-i="f1">Ametralladora, cohetes, mortero, lanzallamas, Tesla, criogénica y francotirador. Al subirlas, cada una elige su camino para siempre.</p></div>
+    <div class="feat"><h3 data-i="f2_t">COMBOS DE ELEMENTOS</h3><p data-i="f2">El fuego prende el aceite y derrite el hielo, la Tesla electrifica las vallas y las explosiones rompen a los congelados.</p></div>
+    <div class="feat"><h3 data-i="f3_t">TRAMPAS EN LA TRINCHERA</h3><p data-i="f3">Minas, pinchos, alambre de espino, aceite, valla eléctrica y un señuelo, puestos en el mismo camino de la horda.</p></div>
+    <div class="feat"><h3 data-i="f4_t">EL SUPERVIVIENTE AYUDA</h3><p data-i="f4">Desde el tejado pide un bombardeo sobre un tramo del camino, lanza TNT o repara la puerta en el último segundo.</p></div>
+    <div class="feat"><h3 data-i="f5_t">ZOMBIS, INSECTOS Y ALIENS</h3><p data-i="f5">Escarabajos blindados, avispas que vuelan, arañas que enredan tus torretas, escudos alienígenas y medusas que curan.</p></div>
+    <div class="feat"><h3 data-i="f6_t">TALENTOS E INFINITO</h3><p data-i="f6">Gana estrellas, repártelas en un árbol de tres ramas y prueba hasta dónde llegas en el modo infinito, con un jefe cada diez hordas.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="zonas">
+  <p class="eyebrow center" data-i="zones_eyebrow">UN JEFE AL FINAL DE CADA UNA</p>
+  <h2 class="big center" data-i="zones_title">7 ZONAS</h2>
+  <ol class="t-zones">
+    <li><span data-i="z1">LAS AFUERAS</span></li>
+    <li><span data-i="z2">LA CIUDAD</span></li>
+    <li><span data-i="z3">EL POLÍGONO</span></li>
+    <li><span data-i="z4">LA SIERRA</span></li>
+    <li><span data-i="z5">EL LABORATORIO</span></li>
+    <li><span data-i="z6">EL CRÁTER</span></li>
+    <li><span data-i="z7">ZONA CERO</span></li>
+  </ol>
+</section>
+
+<section class="wrap final">
+  <h2 class="big center" data-i="final">¿AGUANTARÁ LA PUERTA?</h2>
+  <p class="center"><span class="soon" data-i="soon">PRÓXIMAMENTE EN GOOGLE PLAY</span></p>
+</section>
+
+<section class="wrap studio">
+  <a class="cart" href="../estudio/">
+    <div class="ridge"></div>
+    <span class="studio-word">BEATPI</span>
+    <span data-i="studio">Un juego de BeatPi, estudio de juegos para móvil. Ver el estudio →</span>
+  </a>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap foot-in">
+  <span>© 2026 BeatPi</span>
+  <a href="privacy/" data-i="privacy">Política de privacidad</a>
+  <span><span data-i="contact">Contacto</span>: beatpi.app@gmail.com</span>
+</div></footer>
+
+<script>
+(() => {
+  const T = {
+    nav_game: ['EL JUEGO', 'THE GAME', 'DAS SPIEL'], nav_zones: ['ZONAS', 'ZONES', 'ZONEN'], nav_studio: ['ESTUDIO', 'STUDIO', 'STUDIO'],
+    tagline: ['Cava trincheras, monta torretas y defiende el refugio de zombis, insectos y aliens.',
+      'Dig trenches, build turrets and defend the shelter from zombies, bugs and aliens.',
+      'Grab Gräben, bau Geschütztürme und verteidige den Unterschlupf gegen Zombies, Insekten und Aliens.'],
+    soon: ['PRÓXIMAMENTE EN GOOGLE PLAY', 'COMING SOON TO GOOGLE PLAY', 'BALD BEI GOOGLE PLAY'],
+    see: ['VER EL JUEGO', 'SEE THE GAME', 'ZUM SPIEL'],
+    s_zones: ['ZONAS', 'ZONES', 'ZONEN'], s_levels: ['NIVELES', 'LEVELS', 'LEVEL'], s_turrets: ['TORRETAS', 'TURRETS', 'TÜRME'], s_bosses: ['JEFES', 'BOSSES', 'BOSSE'],
+    game_eyebrow: ['LA PUERTA NO PUEDE CAER', 'THE DOOR MUST NOT FALL', 'DIE TÜR DARF NICHT FALLEN'],
+    game_title: ['DEFIENDE EL REFUGIO', 'DEFEND THE SHELTER', 'VERTEIDIGE DEN UNTERSCHLUPF'],
+    f1_t: ['7 TORRETAS, 2 RAMAS CADA UNA', '7 TURRETS, 2 BRANCHES EACH', '7 TÜRME, JE 2 ZWEIGE'],
+    f1: ['Ametralladora, cohetes, mortero, lanzallamas, Tesla, criogénica y francotirador. Al subirlas, cada una elige su camino para siempre.',
+      'Machine gun, rockets, mortar, flamethrower, Tesla, cryo and sniper. As they level up, each one picks its path for good.',
+      'Maschinengewehr, Raketen, Mörser, Flammenwerfer, Tesla, Kryo und Scharfschütze. Beim Aufrüsten wählt jeder seinen Weg für immer.'],
+    f2_t: ['COMBOS DE ELEMENTOS', 'ELEMENT COMBOS', 'ELEMENT-KOMBOS'],
+    f2: ['El fuego prende el aceite y derrite el hielo, la Tesla electrifica las vallas y las explosiones rompen a los congelados.',
+      'Fire lights the oil and melts the ice, the Tesla electrifies the fences and explosions shatter the frozen.',
+      'Feuer entzündet das Öl und schmilzt das Eis, der Tesla elektrisiert die Zäune und Explosionen zertrümmern die Gefrorenen.'],
+    f3_t: ['TRAMPAS EN LA TRINCHERA', 'TRAPS IN THE TRENCH', 'FALLEN IM GRABEN'],
+    f3: ['Minas, pinchos, alambre de espino, aceite, valla eléctrica y un señuelo, puestos en el mismo camino de la horda.',
+      'Mines, spikes, barbed wire, oil, an electric fence and a decoy, right on the horde\'s path.',
+      'Minen, Stacheln, Stacheldraht, Öl, ein Elektrozaun und ein Köder, direkt auf dem Weg der Horde.'],
+    f4_t: ['EL SUPERVIVIENTE AYUDA', 'THE SURVIVOR HELPS', 'DER ÜBERLEBENDE HILFT'],
+    f4: ['Desde el tejado pide un bombardeo sobre un tramo del camino, lanza TNT o repara la puerta en el último segundo.',
+      'From the roof he calls an air strike on a stretch of the path, throws TNT or fixes the door at the last second.',
+      'Vom Dach aus ruft er einen Luftangriff auf einen Wegabschnitt, wirft TNT oder repariert die Tür in letzter Sekunde.'],
+    f5_t: ['ZOMBIS, INSECTOS Y ALIENS', 'ZOMBIES, BUGS AND ALIENS', 'ZOMBIES, INSEKTEN UND ALIENS'],
+    f5: ['Escarabajos blindados, avispas que vuelan, arañas que enredan tus torretas, escudos alienígenas y medusas que curan.',
+      'Armoured beetles, flying wasps, spiders that web up your turrets, alien shields and jellyfish that heal.',
+      'Gepanzerte Käfer, fliegende Wespen, Spinnen, die deine Türme einspinnen, Alien-Schilde und heilende Quallen.'],
+    f6_t: ['TALENTOS E INFINITO', 'TALENTS AND ENDLESS', 'TALENTE UND ENDLOS'],
+    f6: ['Gana estrellas, repártelas en un árbol de tres ramas y prueba hasta dónde llegas en el modo infinito, con un jefe cada diez hordas.',
+      'Earn stars, spend them on a three-branch tree and see how far you get in endless mode, with a boss every ten hordes.',
+      'Sammle Sterne, verteile sie auf einen Baum mit drei Zweigen und teste im Endlos-Modus, wie weit du kommst, mit einem Boss alle zehn Horden.'],
+    zones_eyebrow: ['UN JEFE AL FINAL DE CADA UNA', 'A BOSS AT THE END OF EACH', 'EIN BOSS AM ENDE JEDER ZONE'],
+    zones_title: ['7 ZONAS', '7 ZONES', '7 ZONEN'],
+    z1: ['LAS AFUERAS', 'THE OUTSKIRTS', 'DER STADTRAND'], z2: ['LA CIUDAD', 'THE CITY', 'DIE STADT'],
+    z3: ['EL POLÍGONO', 'THE INDUSTRIAL PARK', 'DAS GEWERBEGEBIET'], z4: ['LA SIERRA', 'THE MOUNTAINS', 'DIE BERGE'],
+    z5: ['EL LABORATORIO', 'THE LAB', 'DAS LABOR'], z6: ['EL CRÁTER', 'THE CRATER', 'DER KRATER'], z7: ['ZONA CERO', 'GROUND ZERO', 'GROUND ZERO'],
+    final: ['¿AGUANTARÁ LA PUERTA?', 'WILL THE DOOR HOLD?', 'HÄLT DIE TÜR?'],
+    studio: ['Un juego de BeatPi, estudio de juegos para móvil. Ver el estudio →', 'A BeatPi game, a mobile game studio. See the studio →', 'Ein Spiel von BeatPi, Studio für Handyspiele. Zum Studio →'],
+    privacy: ['Política de privacidad', 'Privacy policy', 'Datenschutzerklärung'],
+    contact: ['Contacto', 'Contact', 'Kontakt'],
+  };
+  const LANGS = ['es', 'en', 'de'];
+  let lang = '';
+  try { lang = localStorage.getItem('lang') || ''; } catch (e) { lang = ''; }
+  if (!LANGS.includes(lang)) { const n = (navigator.language || 'es').slice(0, 2); lang = LANGS.includes(n) ? n : 'en'; }
+  const apply = () => {
+    document.documentElement.lang = lang;
+    for (const el of document.querySelectorAll('[data-i]')) el.textContent = T[el.dataset.i][LANGS.indexOf(lang)];
+    for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
+  };
+  for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) {} apply(); });
+  apply();
+})();
+</script>
+</body>
+</html>
