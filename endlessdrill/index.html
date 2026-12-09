@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Endless Drill</title>
+<meta name="description" content="Endless Drill: Excava hacia abajo, sin fin, en un mundo de píxeles con cuevas, fluidos, gravedad y tesoros enterrados. Juego para Android de BeatPi.">
+<meta property="og:title" content="Endless Drill">
+<meta property="og:description" content="Excava hacia abajo, sin fin, en un mundo de píxeles con cuevas, fluidos, gravedad y tesoros enterrados.">
+<meta property="og:image" content="https://beatpi.app/endlessdrill/img/02.jpg">
+<meta name="theme-color" content="#0e1013">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="../site.css?v=1de3ff9f">
+<style>
+  .t-hero { position: relative; overflow: hidden; border-bottom: 4px solid var(--slab); background: #23262b url(img/02.jpg) center/cover; image-rendering: pixelated; }
+  .t-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,16,19,.55), rgba(14,16,19,.92) 85%); }
+  .t-hero .wrap { position: relative; padding-block: clamp(60px, 12vw, 120px) 40px; }
+  .t-logo { font: clamp(34px, 8.5vw, 80px)/1 var(--f-pixel); color: var(--amber); margin: 0; letter-spacing: 2px;
+    text-shadow: 0 4px 0 var(--amber-d), 0 8px 0 var(--slab), 7px 7px 0 rgba(184,36,42,.6); }
+  .t-kicker { font: 700 clamp(13px, 2.4vw, 18px) var(--f-label); letter-spacing: 3px; color: var(--rot); margin: 18px 0 0; text-shadow: 2px 2px 0 var(--slab); }
+  .t-hero .hero-sub { max-width: 40ch; }
+  .soon { display: inline-flex; align-items: center; font: 11px/1.4 var(--f-pixel); color: var(--ink); background: var(--rot); padding: 12px 16px 16px;
+    box-shadow: inset 0 -5px 0 #4f8a28, 0 0 0 2px var(--slab); }
+  .feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; padding-bottom: 60px; }
+  .feat { background: var(--panel); border: 3px solid var(--slab); box-shadow: inset 0 -4px 0 var(--slab); padding: 16px 16px 18px; min-width: 0; }
+  .feat h3 { margin: 0 0 8px; font: 11px/1.5 var(--f-pixel); color: var(--gold); overflow-wrap: anywhere; }
+  .feat p { margin: 0; color: var(--muted); font-size: 15px; }
+  .t-zones { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; padding-bottom: 60px; counter-reset: z; }
+  .t-zones li { list-style: none; background: var(--panel); border: 3px solid var(--slab); padding: 12px 12px 14px; min-width: 0; }
+  .t-zones li::before { counter-increment: z; content: counter(z); display: block; font: 20px var(--f-pixel); color: var(--amber); margin-bottom: 8px; }
+  .t-zones li:last-child { border-color: var(--blood); } .t-zones li:last-child::before { color: var(--blood); }
+  .t-zones span { font: 700 13px/1.3 var(--f-label); letter-spacing: 1px; overflow-wrap: anywhere; }
+  .t-zones { padding-left: 0; margin: 0; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="#"><img src="img/icon.png" alt="" width="28" height="28"><span>ENDLESS DRILL</span></a>
+  <nav class="nav">
+    <a href="#juego" data-i="nav_game">EL JUEGO</a>
+    <a href="../estudio/" data-i="nav_studio">ESTUDIO</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Idioma">
+    <button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="de">DE</button>
+  </div>
+</div></header>
+<main>
+<section class="t-hero">
+  <div class="wrap">
+    <h1 class="t-logo">ENDLESS DRILL</h1>
+    <p class="t-kicker" data-i="kicker">MINERÍA SIN FONDO</p>
+    <p class="hero-sub" data-i="tagline">Excava hacia abajo, sin fin, en un mundo de píxeles con cuevas, fluidos, gravedad y tesoros enterrados.</p>
+    <div class="ctas">
+      <span class="soon" data-i="soon">PRÓXIMAMENTE EN GOOGLE PLAY</span>
+      <a class="btn ghost" href="#juego" data-i="see">VER EL JUEGO</a>
+    </div>
+  </div>
+</section>
+<div class="stats">
+  <div><b>∞</b><span data-i="s0">PROFUNDIDAD</span></div>
+  <div><b>6</b><span data-i="s1">TITANES</span></div>
+  <div><b>3</b><span data-i="s2">HABILIDADES</span></div>
+</div>
+
+<section class="wrap shots" aria-label="Capturas">
+  <div class="rail">
+    <figure class="phone" style="--r:-3deg"><img src="img/01.jpg" alt="" width="546" height="1182" loading="lazy"></figure>
+    <figure class="phone" style="--r:2deg"><img src="img/02.jpg" alt="" width="546" height="1182" loading="lazy"></figure>
+    <figure class="phone" style="--r:-1deg"><img src="img/03.jpg" alt="" width="546" height="1182" loading="lazy"></figure>
+    <figure class="phone" style="--r:3deg"><img src="img/04.jpg" alt="" width="546" height="1182" loading="lazy"></figure>
+    <figure class="phone" style="--r:-2deg"><img src="img/05.jpg" alt="" width="546" height="1182" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="wrap" id="juego">
+  <p class="eyebrow center" data-i="game_eyebrow">CUANTO MÁS HONDO, MÁS RARO</p>
+  <h2 class="big center" data-i="game_title">BAJA SIN PARAR</h2>
+  <div class="feats">
+    <div class="feat"><h3 data-i="f0_t">UN MUNDO QUE NO SE ACABA</h3><p data-i="f0">Generado al vuelo: pasados los 15 km aparecen estratos nuevos sin fin, cada uno con su nombre, sus colores, sus gemas y su dureza.</p></div>
+    <div class="feat"><h3 data-i="f1_t">GRAVEDAD DE VERDAD</h3><p data-i="f1">Las orugas se agarran a la roca, pero si rompes el techo de una cueva caes hasta el fondo. Para subir, toca excavar en la pared.</p></div>
+    <div class="feat"><h3 data-i="f2_t">ARENA, AGUA Y LAVA</h3><p data-i="f2">La arena se desmorona y los fluidos corren por las galerías que abres. Cuidado con lo que hay al otro lado de la pared.</p></div>
+    <div class="feat"><h3 data-i="f3_t">CAMPAMENTOS</h3><p data-i="f3">Móntalos donde quieras para vender, refinar, mejorar el taladro, repostar y viajar entre ellos.</p></div>
+    <div class="feat"><h3 data-i="f4_t">TURBO, SONAR Y DINAMITA</h3><p data-i="f4">Acelera a través de la roca, localiza lo que hay enterrado y abre paso a lo bruto cuando haga falta.</p></div>
+    <div class="feat"><h3 data-i="f5_t">6 TITANES</h3><p data-i="f5">En las profundidades esperan seis titanes. Y a veces se pelean entre ellos.</p></div>
+  </div>
+</section>
+
+<section class="wrap final">
+  <h2 class="big center" data-i="final">¿HASTA DÓNDE LLEGARÁS?</h2>
+  <p class="center"><span class="soon" data-i="soon">PRÓXIMAMENTE EN GOOGLE PLAY</span></p>
+</section>
+
+<section class="wrap studio">
+  <a class="cart" href="../estudio/">
+    <div class="ridge"></div>
+    <span class="studio-word">BEATPI</span>
+    <span data-i="studio">Un juego de BeatPi, estudio de juegos para móvil. Ver el estudio →</span>
+  </a>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap foot-in">
+  <span>© 2026 BeatPi</span>
+  <a href="privacy/" data-i="privacy">Política de privacidad</a>
+  <span><span data-i="contact">Contacto</span>: beatpi.app@gmail.com</span>
+</div></footer>
+
+<script>
+(() => {
+  const T = {
+    kicker: ["MINERÍA SIN FONDO", "BOTTOMLESS MINING", "BODENLOSER BERGBAU"],
+    tagline: ["Excava hacia abajo, sin fin, en un mundo de píxeles con cuevas, fluidos, gravedad y tesoros enterrados.", "Dig down forever through a pixel world of caves, fluids, gravity and buried treasure.", "Grab endlos nach unten durch eine Pixelwelt voller Höhlen, Flüssigkeiten, Schwerkraft und vergrabener Schätze."],
+    s0: ["PROFUNDIDAD", "DEPTH", "TIEFE"],
+    s1: ["TITANES", "TITANS", "TITANEN"],
+    s2: ["HABILIDADES", "ABILITIES", "FÄHIGKEITEN"],
+    game_eyebrow: ["CUANTO MÁS HONDO, MÁS RARO", "THE DEEPER, THE STRANGER", "JE TIEFER, DESTO SELTSAMER"],
+    game_title: ["BAJA SIN PARAR", "KEEP GOING DOWN", "IMMER WEITER NACH UNTEN"],
+    f0_t: ["UN MUNDO QUE NO SE ACABA", "A WORLD THAT NEVER ENDS", "EINE WELT OHNE ENDE"],
+    f0: ["Generado al vuelo: pasados los 15 km aparecen estratos nuevos sin fin, cada uno con su nombre, sus colores, sus gemas y su dureza.", "Generated on the fly: past 15 km, new strata keep coming, each with its own name, colours, gems and hardness.", "Live erzeugt: ab 15 km folgen endlos neue Schichten, jede mit eigenem Namen, Farben, Edelsteinen und Härte."],
+    f1_t: ["GRAVEDAD DE VERDAD", "REAL GRAVITY", "ECHTE SCHWERKRAFT"],
+    f1: ["Las orugas se agarran a la roca, pero si rompes el techo de una cueva caes hasta el fondo. Para subir, toca excavar en la pared.", "The tracks grip the rock, but break a cave's ceiling and you fall to the bottom. To climb back, dig into the wall.", "Die Ketten halten sich am Fels fest, doch brichst du eine Höhlendecke durch, fällst du bis zum Grund. Hoch geht's nur durch die Wand."],
+    f2_t: ["ARENA, AGUA Y LAVA", "SAND, WATER AND LAVA", "SAND, WASSER UND LAVA"],
+    f2: ["La arena se desmorona y los fluidos corren por las galerías que abres. Cuidado con lo que hay al otro lado de la pared.", "Sand crumbles and fluids flow through the tunnels you open. Watch out for what lies behind the wall.", "Sand rieselt und Flüssigkeiten fließen durch deine Gänge. Pass auf, was hinter der Wand wartet."],
+    f3_t: ["CAMPAMENTOS", "CAMPS", "LAGER"],
+    f3: ["Móntalos donde quieras para vender, refinar, mejorar el taladro, repostar y viajar entre ellos.", "Set them up anywhere to sell, refine, upgrade the drill, refuel and travel between them.", "Bau sie überall auf, um zu verkaufen, zu veredeln, den Bohrer aufzurüsten, zu tanken und zwischen ihnen zu reisen."],
+    f4_t: ["TURBO, SONAR Y DINAMITA", "TURBO, SONAR AND DYNAMITE", "TURBO, SONAR UND DYNAMIT"],
+    f4: ["Acelera a través de la roca, localiza lo que hay enterrado y abre paso a lo bruto cuando haga falta.", "Speed through rock, locate what lies buried and blast your way through when you need to.", "Rase durch den Fels, orte Vergrabenes und spreng dir den Weg frei, wenn nötig."],
+    f5_t: ["6 TITANES", "6 TITANS", "6 TITANEN"],
+    f5: ["En las profundidades esperan seis titanes. Y a veces se pelean entre ellos.", "Six titans wait in the depths. And sometimes they fight each other.", "In der Tiefe warten sechs Titanen. Und manchmal kämpfen sie gegeneinander."],
+    final: ["¿HASTA DÓNDE LLEGARÁS?", "HOW DEEP WILL YOU GO?", "WIE TIEF KOMMST DU?"],
+    nav_game: ["EL JUEGO", "THE GAME", "DAS SPIEL"],
+    nav_studio: ["ESTUDIO", "STUDIO", "STUDIO"],
+    soon: ["PRÓXIMAMENTE EN GOOGLE PLAY", "COMING SOON TO GOOGLE PLAY", "BALD BEI GOOGLE PLAY"],
+    see: ["VER EL JUEGO", "SEE THE GAME", "ZUM SPIEL"],
+    studio: ["Un juego de BeatPi, estudio de juegos para móvil. Ver el estudio →", "A BeatPi game, a mobile game studio. See the studio →", "Ein Spiel von BeatPi, Studio für Handyspiele. Zum Studio →"],
+    privacy: ["Política de privacidad", "Privacy policy", "Datenschutzerklärung"],
+    contact: ["Contacto", "Contact", "Kontakt"],
+  };
+  const LANGS = ['es', 'en', 'de'];
+  let lang = '';
+  try { lang = localStorage.getItem('lang') || ''; } catch (e) { lang = ''; }
+  if (!LANGS.includes(lang)) { const n = (navigator.language || 'es').slice(0, 2); lang = LANGS.includes(n) ? n : 'en'; }
+  const apply = () => {
+    document.documentElement.lang = lang;
+    for (const el of document.querySelectorAll('[data-i]')) el.textContent = T[el.dataset.i][LANGS.indexOf(lang)];
+    for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
+  };
+  for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) {} apply(); });
+  apply();
+})();
+</script>
+</body>
+</html>
