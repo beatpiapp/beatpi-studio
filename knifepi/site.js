@@ -33,6 +33,7 @@ const T = {
     'Ein Spiel von BeatPi, einem Studio für Handyspiele. Zum Studio →'],
   scene1: ['SOBREVIVE A LA HORDA ZOMBI', 'SURVIVE THE ZOMBIE HORDE', 'ÜBERLEBE DIE ZOMBIEHORDE'],
   scene2: ['CUCHILLOS, ARMAS Y AGALLAS', 'BLADES, GUNS & GRIT', 'KLINGEN, WAFFEN & MUT'],
+  terms: ['Términos de servicio', 'Terms of service', 'Nutzungsbedingungen'],
   privacy: ['Política de privacidad', 'Privacy policy', 'Datenschutzerklärung'],
   contact: ['Contacto', 'Contact', 'Kontakt'],
   stat_weapons: ['ARMAS', 'WEAPONS', 'WAFFEN'], stat_zones: ['ZONAS', 'ZONES', 'ZONEN'], stat_bosses: ['JEFES', 'BOSSES', 'BOSSE'], stat_heroes: ['PERSONAJES', 'CHARACTERS', 'FIGUREN'],
