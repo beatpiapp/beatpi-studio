@@ -91,7 +91,7 @@ function rail() {
   const el = document.getElementById('rail');
   ['01_horda', '02_jefe', '03_drones', '04_sapos', '05_frenesi', '06_cartas', '08_cofre', '07_campamento'].forEach((p, i) => {
     const f = document.createElement('figure'); f.className = 'phone'; f.style.setProperty('--r', ((i % 2 ? 3 : -3) + (i % 3) - 1) + 'deg');
-    const im = document.createElement('img'); im.dataset.shot = p; im.alt = ''; im.loading = 'lazy'; im.width = 540; im.height = 1170;
+    const im = document.createElement('img'); im.dataset.shot = p; im.alt = 'KnifePi: captura del juego ' + (i + 1); im.loading = 'lazy'; im.width = 540; im.height = 1170;
     f.append(im); el.append(f);
   });
   shots();

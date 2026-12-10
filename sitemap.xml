@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://beatpi.app/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority><image:image><image:loc>https://beatpi.app/img/og.jpg</image:loc></image:image></url>
+  <url><loc>https://beatpi.app/knifepi/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority><image:image><image:loc>https://beatpi.app/knifepi/img/scene.jpg</image:loc></image:image></url>
+  <url><loc>https://beatpi.app/turretpi/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority><image:image><image:loc>https://beatpi.app/turretpi/img/scene.jpg</image:loc></image:image></url>
+  <url><loc>https://beatpi.app/endlessdrill/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority><image:image><image:loc>https://beatpi.app/endlessdrill/img/02.jpg</image:loc></image:image></url>
+  <url><loc>https://beatpi.app/supermarket/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority><image:image><image:loc>https://beatpi.app/supermarket/img/scene.jpg</image:loc></image:image></url>
+  <url><loc>https://beatpi.app/knifepi/privacy/</loc><lastmod>2026-12-10</lastmod><priority>0.3</priority></url>
+  <url><loc>https://beatpi.app/knifepi/terms/</loc><lastmod>2026-12-10</lastmod><priority>0.3</priority></url>
+  <url><loc>https://beatpi.app/turretpi/privacy/</loc><lastmod>2026-12-10</lastmod><priority>0.3</priority></url>
+  <url><loc>https://beatpi.app/turretpi/terms/</loc><lastmod>2026-12-10</lastmod><priority>0.3</priority></url>
+  <url><loc>https://beatpi.app/endlessdrill/privacy/</loc><lastmod>2026-12-10</lastmod><priority>0.3</priority></url>
+  <url><loc>https://beatpi.app/endlessdrill/terms/</loc><lastmod>2026-12-10</lastmod><priority>0.3</priority></url>
+  <url><loc>https://beatpi.app/supermarket/privacy/</loc><lastmod>2026-12-10</lastmod><priority>0.3</priority></url>
+  <url><loc>https://beatpi.app/supermarket/terms/</loc><lastmod>2026-12-10</lastmod><priority>0.3</priority></url>
+  <url><loc>https://beatpi.app/beatpi/privacy/</loc><lastmod>2026-12-10</lastmod><priority>0.3</priority></url>
+  <url><loc>https://beatpi.app/beatpi/terms/</loc><lastmod>2026-12-10</lastmod><priority>0.3</priority></url>
+</urlset>
