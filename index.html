@@ -31,6 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap">
 <link rel="stylesheet" href="site.css?v=2">
+<script>document.documentElement.classList.add('js');setTimeout(()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in')),4000);</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -169,9 +170,9 @@
   .foot-legal { border-top: 1px solid var(--line); padding-block: 16px 28px; color: var(--muted); font-size: 13px; }
 
   /* --- reveal on scroll --- */
-  .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
-  .rv.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } .word span, .slides div.on { animation: none; } }
+  .js .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+  .js .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; } .word span, .slides div.on { animation: none; } }
 </style>
 </head>
 <body>
@@ -408,6 +409,7 @@
     const step = (t) => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(step); };
     reduce ? (el.textContent = to + suf) : requestAnimationFrame(step);
   };
+  if (!('IntersectionObserver' in window)) { document.querySelectorAll('.rv').forEach((e) => { e.classList.add('in'); e.querySelectorAll('[data-count]').forEach(count); }); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
     e.target.classList.add('in'); e.target.querySelectorAll('[data-count]').forEach(count); io.unobserve(e.target);
