@@ -144,3 +144,7 @@ a { color: var(--amber); }
 .foot-in { display: flex; gap: 20px; flex-wrap: wrap; padding-block: 22px 30px; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* icono del estudio para volver a la portada */
+.home-ico { display: flex; padding-right: 14px; margin-right: -4px; border-right: 2px solid var(--line); }
+.home-ico img { image-rendering: pixelated; border-radius: 6px; transition: transform .15s; }
+.home-ico:hover img { transform: scale(1.12); }
