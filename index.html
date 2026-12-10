@@ -26,7 +26,7 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/studio-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/studio-180.png">
-<link rel="preload" as="image" href="knifepi/img/scene.jpg">
+<link rel="preload" as="image" href="knifepi/img/feature.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap">
@@ -189,10 +189,10 @@
 <main>
   <section class="s-hero" aria-label="BeatPi">
     <div class="slides" aria-hidden="true">
-      <div style="background-image:url(knifepi/img/scene.jpg)" class="on"></div>
+      <div style="background-image:url(knifepi/img/feature.jpg)" class="on"></div>
       <div style="background-image:url(turretpi/img/scene.jpg)"></div>
-      <div style="background-image:url(endlessdrill/img/02.jpg)"></div>
-      <div style="background-image:url(knifepi/img/feature.jpg)"></div>
+      <div style="background-image:url(endlessdrill/img/feature.jpg)"></div>
+      <div style="background-image:url(knifepi/img/scene.jpg)"></div>
     </div>
     <div class="wrap hero-in">
       <p class="kicker" data-i="kicker">ESTUDIO INDEPENDIENTE · JUEGOS PARA MÓVIL</p>
@@ -210,7 +210,7 @@
   <section class="wrap sec" id="destacado" aria-labelledby="f-title">
     <div class="sec-head rv"><div><p class="eyebrow" data-i="feat_eyebrow">YA DISPONIBLE</p><h2 class="big" data-i="feat_title">EL JUEGO DEL MOMENTO</h2></div></div>
     <div class="feature">
-      <a class="feature-art rv" href="knifepi/"><img src="knifepi/img/scene.jpg" alt="KnifePi: el superviviente con un arma rodeado de zombis en un hospital, en pixel art" width="1024" height="500"><span class="badge" data-i="live">EN GOOGLE PLAY</span></a>
+      <a class="feature-art rv" href="knifepi/"><img src="knifepi/img/feature.jpg" alt="KnifePi: Zombie Survivor, el superviviente rodeado por la horda zombi y sus jefes, con armas girando a su alrededor" width="1024" height="500"><span class="badge" data-i="live">EN GOOGLE PLAY</span></a>
       <div class="rv">
         <h3 id="f-title">KNIFEPI</h3>
         <p class="genre" data-i="kp_genre">ACCIÓN · SUPERVIVENCIA ZOMBI · ROGUELITE</p>
@@ -233,7 +233,7 @@
         <div class="body"><span class="genre" data-i="g_td">TOWER DEFENSE · ESTRATEGIA</span><h3>TURRETPI: ZOMBIE TOWER DEFENSE</h3>
           <p data-i="tp">Cava trincheras, monta torretas y defiende el refugio de zombis, insectos y aliens.</p><span class="go" data-i="see">VER JUEGO</span></div><div class="shine"></div></a>
       <a class="game rv" href="endlessdrill/">
-        <div class="art"><img src="endlessdrill/img/02.jpg" alt="Captura de Endless Drill: el taladro excavando bajo tierra" width="546" height="1182" loading="lazy"><span class="badge soon" data-i="soon">PRÓXIMAMENTE</span></div>
+        <div class="art"><img src="endlessdrill/img/feature.jpg" alt="Endless Drill: el taladro frente a un gusano gigante en las profundidades" width="1024" height="500" loading="lazy"><span class="badge soon" data-i="soon">PRÓXIMAMENTE</span></div>
         <div class="body"><span class="genre" data-i="g_dig">MINERÍA · EXPLORACIÓN</span><h3>ENDLESS DRILL</h3>
           <p data-i="ed">Excava hacia abajo, sin fin, en un mundo de píxeles con cuevas, fluidos y tesoros enterrados.</p><span class="go" data-i="see">VER JUEGO</span></div><div class="shine"></div></a>
       <a class="game rv" href="supermarket/">
@@ -241,7 +241,7 @@
         <div class="body"><span class="genre" data-i="g_sim">SIMULACIÓN · TYCOON</span><h3>SUPERMARKET CROWD TYCOON</h3>
           <p data-i="sm">Diseña tu súper, observa a la multitud y convierte cada pasillo en ventas.</p><span class="go" data-i="see">VER JUEGO</span></div><div class="shine"></div></a>
       <a class="game rv" href="https://play.google.com/store/apps/details?id=com.beatpi.app" rel="noopener">
-        <div class="art"><canvas id="beatart" width="256" height="125" aria-label="Secuenciador de ritmos de BeatPi"></canvas><span class="badge quiet" data-i="first">PRIMERA APP</span></div>
+        <div class="art"><img src="beatpi/img/card.jpg" alt="Captura de la app BeatPi: anillos de ritmo con figuras de colores" width="1024" height="500" loading="lazy"><span class="badge quiet" data-i="first">PRIMERA APP</span></div>
         <div class="body"><span class="genre" data-i="g_music">MÚSICA · CREATIVIDAD</span><h3>BEATPI</h3>
           <p data-i="bp">Dibuja figuras en unos anillos y conviértelas en ritmos. 8 packs de sonidos, sin anuncios.</p><span class="go" data-i="on_play">EN GOOGLE PLAY</span></div><div class="shine"></div></a>
     </div>
@@ -378,19 +378,6 @@
     const s = performance.now() / 1000, beat = Math.pow(Math.max(0, Math.sin(s * Math.PI * 2 / 0.6)), 6);
     bars.forEach((b, i) => { const base = 18 + 60 * Math.abs(Math.sin(s * 2 + i * .6)) * (0.5 + 0.5 * Math.sin(i * 1.7)); b.style.height = Math.min(100, base + beat * 40 * (1 - Math.abs(i - 10) / 12)) + '%'; });
   }, 90);
-
-  // BeatPi's art: a step sequencer whose playhead moves
-  const cv = document.getElementById('beatart'), c = cv.getContext('2d');
-  const on = (x, y) => (x * 5 + y * 3) % 7 < 3 || (y === 6 && x % 4 === 0);
-  const draw = (head) => {
-    c.fillStyle = '#121417'; c.fillRect(0, 0, 256, 125);
-    for (let x = 0; x < 16; x++) for (let y = 0; y < 8; y++) {
-      const lit = on(x, y);
-      c.fillStyle = lit ? (x === head ? '#ece6d8' : ['#9ae05a', '#f2c43a', '#f2a33a', '#b8242a'][y % 4]) : (x === head ? '#2e343a' : '#1d2026');
-      c.fillRect(8 + x * 15, 6 + y * 14, 12, 11);
-    }
-  };
-  let head = 0; draw(0); if (!reduce) setInterval(() => draw(head = (head + 1) % 16), 150);
 
   // cards tilt toward the finger
   for (const g of document.querySelectorAll('.game')) {
