@@ -33,30 +33,15 @@
   #sim { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; image-rendering: pixelated; }
   #sim.on { opacity: 1; }
   .t-hero .wrap { position: relative; z-index: 2; padding-block: clamp(220px, 32vw, 340px) 40px; }
-  .jw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 28px; align-items: start; padding-bottom: 60px; }
-  @media (max-width: 820px) { .jw { grid-template-columns: 1fr; } }
-  .jw-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
-  .jw-flow li { background: var(--panel); border: 3px solid var(--slab); padding: 12px 14px 14px 58px; position: relative; color: var(--muted); font-size: 15px; }
-  .jw-flow li::before { counter-increment: s; content: counter(s); position: absolute; left: 12px; top: 12px; width: 32px; height: 32px; display: grid; place-items: center; font: 14px var(--f-pixel); color: var(--slab); background: var(--gold); box-shadow: inset 0 -3px 0 rgba(0,0,0,.25); }
-  .jw-flow b { display: block; font: 11px/1.6 var(--f-pixel); color: var(--gold); margin-bottom: 4px; }
-  .jw-note { color: var(--muted); font-size: 15px; margin: 14px 0 0; }
-  #bench { background: var(--panel); border: 3px solid var(--slab); box-shadow: inset 0 -4px 0 var(--slab); padding: 12px; }
-  #bench canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; cursor: crosshair; border: 3px solid var(--slab); }
-  .jb-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 8px; }
-  .jb-st { font: 8px/1.3 var(--f-pixel); text-align: center; padding: 7px 2px; background: var(--slab); color: var(--muted); overflow-wrap: anywhere; }
-  .jb-st.on { background: var(--gold); color: var(--slab); } .jb-st.ok { color: var(--rot); }
-  .jb-hint { font-size: 14px; color: var(--bone); min-height: 3em; margin: 8px 0; }
-  .jb-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
-  .jb-m { display: grid; grid-template-columns: 1fr auto; font: 700 11px var(--f-label); letter-spacing: 1px; color: var(--muted); }
-  .jb-m b { color: var(--bone); } .jb-m i { grid-column: 1 / -1; height: 6px; background: var(--slab); margin-top: 3px; }
-  .jb-m u { display: block; height: 100%; background: var(--gold); } .jb-m i.red u { background: var(--blood); }
-  .jb-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-  .jb-btn, .jb-next { font: 10px/1 var(--f-pixel); padding: 11px 12px 13px; border: 0; cursor: pointer; background: var(--slab); color: var(--bone); box-shadow: inset 0 -3px 0 rgba(0,0,0,.35); }
-  .jb-btn.on { background: var(--gold); color: var(--slab); }
-  .jb-next { margin-left: auto; background: var(--rot); color: var(--slab); } .jb-next:disabled { opacity: .4; cursor: default; }
-  .jb-result { margin-top: 10px; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center; font-size: 14px; color: var(--muted); }
-  .jb-result b { grid-row: span 2; font: 34px var(--f-pixel); color: var(--gold); } .jb-result em { color: var(--gold); font-style: normal; font-weight: 600; }
-  .jb-result .g-S { color: #8fd6ff; } .jb-result .g-C { color: var(--muted); }
+  .jw-intro { max-width: 62ch; margin: 0 auto 22px; text-align: center; color: var(--muted); }
+  .jw-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+  @media (max-width: 900px) { .jw-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .jw-steps li { min-width: 0; }
+  .jw-steps img { display: block; width: 100%; height: auto; border: 3px solid var(--slab); box-shadow: 0 10px 0 rgba(0,0,0,.3); }
+  .jw-steps b { display: flex; align-items: center; gap: 10px; font: 11px/1.5 var(--f-pixel); color: var(--gold); margin: 14px 0 6px; }
+  .jw-steps b::before { counter-increment: s; content: counter(s); width: 28px; height: 28px; flex: none; display: grid; place-items: center; color: var(--slab); background: var(--gold); }
+  .jw-steps span { display: block; color: var(--muted); font-size: 15px; }
+  .jw-note { max-width: 62ch; margin: 26px auto 60px; text-align: center; color: var(--muted); }
   .t-logo { font: clamp(34px, 8.5vw, 80px)/1 var(--f-pixel); color: var(--amber); margin: 0; letter-spacing: 2px;
     text-shadow: 0 4px 0 var(--amber-d), 0 8px 0 var(--slab), 7px 7px 0 rgba(184,36,42,.6); }
   .t-kicker { font: 700 clamp(13px, 2.4vw, 18px) var(--f-label); letter-spacing: 3px; color: var(--rot); margin: 18px 0 0; text-shadow: 2px 2px 0 var(--slab); }
@@ -131,26 +116,14 @@
 <section class="wrap" id="joyeria">
   <p class="eyebrow center" data-i="jw_eyebrow">DEL BRUTO A LA JOYA</p>
   <h2 class="big center" data-i="jw_title">TALLA TUS GEMAS</h2>
-  <div class="jw">
-    <div>
-      <p class="jw-note" style="margin:0 0 14px" data-i="jw_intro">Algunas gemas salen del subsuelo en bruto, con calidad de joya. En el taller las conviertes en piezas que valen mucho más que la piedra suelta.</p>
-      <ol class="jw-flow">
-        <li><b data-i="jw0_t">LIMPIAR</b><span data-i="jw0">Rompe la roca a toques de pico y frota la tierra con el cepillo. Si le das a la gema, se agrieta.</span></li>
-        <li><b data-i="jw1_t">TALLAR</b><span data-i="jw1">Cada corte es definitivo. Corta caras opuestas para ganar simetría o copia una talla clásica: brillante, princesa, esmeralda, pera o marquesa.</span></li>
-        <li><b data-i="jw2_t">PULIR</b><span data-i="jw2">Frota cada cara con el paño hasta que brille. Cuanto más pulida, más vale.</span></li>
-        <li><b data-i="jw3_t">ENGASTAR</b><span data-i="jw3">Monta la gema en un anillo, colgante, broche, pendientes o corona de cobre, plata u oro.</span></li>
-      </ol>
-      <p class="jw-note" data-i="jw_out">Al terminar, la joya recibe una calidad (S, A, B o C) según peso, simetría, caras, pulido y grietas. Véndela, cumple encargos de clientes o guárdala.</p>
-    </div>
-    <div id="bench" aria-label="Taller de joyería interactivo">
-      <div class="jb-steps"></div>
-      <canvas></canvas>
-      <p class="jb-hint"></p>
-      <div class="jb-meters"></div>
-      <div class="jb-row"><div class="jb-metals jb-row" style="margin:0" hidden></div><button class="jb-next" type="button"></button></div>
-      <div class="jb-result" hidden></div>
-    </div>
-  </div>
+  <p class="jw-intro" data-i="jw_intro">Algunas gemas salen del subsuelo en bruto, con calidad de joya. En el taller las conviertes en piezas que valen mucho más que la piedra suelta.</p>
+  <ol class="jw-steps">
+    <li><img src="img/joyas/1-limpiar.jpg" alt="Joyería de Endless Drill: limpiar la piedra en bruto" width="540" height="975" loading="lazy"><b data-i="jw0_t">LIMPIAR</b><span data-i="jw0">Rompe la roca a toques de pico y frota la tierra con el cepillo. Si le das a la gema, se agrieta.</span></li>
+    <li><img src="img/joyas/2-tallar.jpg" alt="Joyería de Endless Drill: tallar las caras de la gema" width="540" height="975" loading="lazy"><b data-i="jw1_t">TALLAR</b><span data-i="jw1">Cada corte es definitivo.</span></li>
+    <li><img src="img/joyas/3-pulir.jpg" alt="Joyería de Endless Drill: pulir la gema con el paño" width="540" height="975" loading="lazy"><b data-i="jw2_t">PULIR</b><span data-i="jw2">Frota cada cara con el paño hasta que brille.</span></li>
+    <li><img src="img/joyas/4-engastar.jpg" alt="Joyería de Endless Drill: anillo de oro con rubí terminado" width="540" height="975" loading="lazy"><b data-i="jw3_t">ENGASTAR</b><span data-i="jw3">Monta la gema en una joya.</span></li>
+  </ol>
+  <p class="jw-note" data-i="jw_out">Al terminar, la joya recibe una calidad.</p>
 </section>
 
 <section class="wrap final">
@@ -232,6 +205,5 @@
 })();
 </script>
 <script src="drill.js?v=1"></script>
-<script src="jewel.js?v=1"></script>
 </body>
 </html>
