@@ -26,7 +26,7 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/studio-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/studio-180.png">
-<link rel="preload" as="image" href="knifepi/img/feature.jpg">
+<link rel="preload" as="image" href="img/hero/knifepi.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap">
@@ -71,7 +71,7 @@
   /* --- hero: the games' key art, one after another --- */
   .s-hero { position: relative; min-height: min(92vh, 760px); display: grid; align-items: end; overflow: hidden; border-bottom: 4px solid var(--slab); isolation: isolate; }
   .slides { position: absolute; inset: 0; z-index: -2; }
-  .slides div { position: absolute; inset: -4%; background: #15181a center/cover; image-rendering: pixelated; opacity: 0; transition: opacity 1.4s ease; }
+  .slides div { position: absolute; inset: -4%; background: #15181a center/cover; opacity: 0; transition: opacity 1.4s ease; }
   .slides div.on { opacity: 1; animation: kb 9s ease-out both; }
   @keyframes kb { from { transform: scale(1.08) translate(1.5%, 1%); } to { transform: scale(1) translate(0, 0); } }
   .s-hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
@@ -84,9 +84,6 @@
   .word span:nth-child(n+5) { color: var(--amber); }
   @keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 20% { transform: translateY(-14px); } }
   .lead { font: 600 clamp(17px, 2.4vw, 22px)/1.45 var(--f-body); max-width: 34ch; margin: 22px 0 26px; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
-  .eq { display: flex; gap: 4px; align-items: flex-end; height: 46px; width: min(340px, 70vw); margin-top: 30px; }
-  .eq i { flex: 1; height: 20%; background: linear-gradient(0deg, var(--rot) 0 40%, var(--gold) 40% 75%, var(--blood) 75%);
-    -webkit-mask: repeating-linear-gradient(0deg, #000 0 4px, transparent 4px 6px); mask: repeating-linear-gradient(0deg, #000 0 4px, transparent 4px 6px); transition: height .09s linear; }
   .now { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 24px; font: 700 12px var(--f-label); letter-spacing: 2px; color: var(--bone); opacity: .85; text-align: right; }
   .now b { display: block; font: 11px var(--f-pixel); color: var(--amber); margin-top: 6px; }
   .dots { display: flex; gap: 6px; justify-content: flex-end; margin-top: 10px; }
@@ -190,10 +187,10 @@
 <main>
   <section class="s-hero" aria-label="BeatPi">
     <div class="slides" aria-hidden="true">
-      <div style="background-image:url(knifepi/img/feature.jpg)" class="on"></div>
-      <div style="background-image:url(turretpi/img/scene.jpg)"></div>
-      <div style="background-image:url(endlessdrill/img/feature.jpg)"></div>
-      <div style="background-image:url(knifepi/img/scene.jpg)"></div>
+      <div style="background-image:url(img/hero/knifepi.jpg)" class="on"></div>
+      <div style="background-image:url(img/hero/turretpi.jpg)"></div>
+      <div style="background-image:url(img/hero/endlessdrill.jpg)"></div>
+      <div style="background-image:url(img/hero/supermarket.jpg)"></div>
     </div>
     <div class="wrap hero-in">
       <p class="kicker" data-i="kicker">ESTUDIO INDEPENDIENTE · JUEGOS PARA MÓVIL</p>
@@ -203,7 +200,6 @@
         <a class="btn" href="#juegos" data-i="cta_games">VER LOS JUEGOS</a>
         <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.knifepi.game" rel="noopener" data-i="cta_play">▶ KNIFEPI EN GOOGLE PLAY</a>
       </div>
-      <div class="eq" id="eq" aria-hidden="true"></div>
       <div class="now" aria-hidden="true"><span data-i="now">EN PANTALLA</span><b id="now-name">KNIFEPI</b><div class="dots" id="dots"></div></div>
     </div>
   </section>
@@ -359,7 +355,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // hero slideshow
-  const slides = [...document.querySelectorAll('.slides div')], names = ['KNIFEPI', 'TURRETPI', 'ENDLESS DRILL', 'KNIFEPI'];
+  const slides = [...document.querySelectorAll('.slides div')], names = ['KNIFEPI', 'TURRETPI', 'ENDLESS DRILL', 'SUPERMARKET CROWD TYCOON'];
   const dots = document.getElementById('dots'), nowName = document.getElementById('now-name');
   let cur = 0, timer;
   const show = (i) => {
@@ -371,14 +367,6 @@
   slides.forEach((_, i) => { const d = document.createElement('button'); d.setAttribute('aria-label', names[i]); d.addEventListener('click', () => { show(i); restart(); }); dots.append(d); });
   const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show(cur + 1), 6000); };
   show(0); restart();
-
-  // equalizer
-  const eq = document.getElementById('eq'), bars = [];
-  for (let i = 0; i < 20; i++) { const b = document.createElement('i'); eq.append(b); bars.push(b); b.style.height = (30 + 50 * Math.abs(Math.sin(i * .7))) + '%'; }
-  if (!reduce) setInterval(() => {
-    const s = performance.now() / 1000, beat = Math.pow(Math.max(0, Math.sin(s * Math.PI * 2 / 0.6)), 6);
-    bars.forEach((b, i) => { const base = 18 + 60 * Math.abs(Math.sin(s * 2 + i * .6)) * (0.5 + 0.5 * Math.sin(i * 1.7)); b.style.height = Math.min(100, base + beat * 40 * (1 - Math.abs(i - 10) / 12)) + '%'; });
-  }, 90);
 
   // cards tilt toward the finger
   for (const g of document.querySelectorAll('.game')) {
