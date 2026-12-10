@@ -195,15 +195,28 @@
     if (Math.random() < .7) R((Math.random() * 4 - 2) | 0, 6 + ((Math.random() * 2) | 0), 1, 1, Math.random() < .5 ? '#fff6c8' : '#ffb020');
     ctx.restore();
 
-    // profundidad
-    const km = Math.max(0, (drill.y - 13) / 60);
-    ctx.font = `${Math.max(9, Math.round(CELL * 2.4))}px "Press Start 2P", monospace`;
-    ctx.textAlign = 'right';
-    ctx.fillStyle = 'rgba(14,16,19,.7)';
-    const txt = km.toFixed(2) + ' km';
-    ctx.fillText(txt, W - 16 + 2, 72 + 2);
-    ctx.fillStyle = '#ffd34d';
-    ctx.fillText(txt, W - 16, 72);
+    // regla de profundidad al costado, como en el juego (1 km = 600 filas)
+    const KM = 600, fs = Math.max(9, Math.round(CELL * 2.2));
+    const rx = W - Math.max(8, CELL * 2);
+    ctx.fillStyle = 'rgba(14,16,19,.45)';
+    ctx.fillRect(rx - fs * 4.6, 0, W - rx + fs * 4.6, H);
+    ctx.font = `${fs}px "Press Start 2P", monospace`;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    const step = KM / 100;                                   // una marca cada 0,01 km
+    const first = Math.ceil((camY - 13) / step);
+    for (let k = first; (13 + k * step - camY) * CELL < H + 10; k++) {
+      const y = Math.round((13 + k * step - camY) * CELL), big = k % 5 === 0;
+      if (k < 0) continue;
+      ctx.fillStyle = big ? 'rgba(242,166,59,.9)' : 'rgba(233,228,216,.45)';
+      ctx.fillRect(rx - (big ? fs * 1.2 : fs * .6), y, big ? fs * 1.2 : fs * .6, Math.max(1, CELL / 2));
+      if (big) { ctx.fillStyle = 'rgba(233,228,216,.75)'; ctx.fillText((k / 100).toFixed(2), rx - fs * 1.5, y); }
+    }
+    // marcador a la altura del taladro
+    const ky = Math.round(py), km = Math.max(0, (drill.y - 13) / KM);
+    const txt = km.toFixed(2) + ' km', tw = ctx.measureText(txt).width + fs * 1.2;
+    ctx.fillStyle = '#f2a63b';
+    ctx.beginPath(); ctx.moveTo(rx, ky); ctx.lineTo(rx - fs * .8, ky - fs * .9); ctx.lineTo(rx - fs * .8 - tw, ky - fs * .9); ctx.lineTo(rx - fs * .8 - tw, ky + fs * .9); ctx.lineTo(rx - fs * .8, ky + fs * .9); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#14171c'; ctx.fillText(txt, rx - fs * 1.4, ky + 1);
   }
 
   function resize() {
