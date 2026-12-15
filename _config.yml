@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) skips folders that start with a dot; Android reads
+# /.well-known/assetlinks.json to let beatPi open https://beatpi.app/beatpi/b/ links.
+include:
+  - .well-known
