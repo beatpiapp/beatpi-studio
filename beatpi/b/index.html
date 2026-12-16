@@ -239,13 +239,20 @@ canvas.setAttribute("aria-label", T.board);
 (async () => {
   const code = location.hash.slice(1);
   let beat = null;
-  try { if (code) beat = clean(await decode(code)); } catch (e) { beat = null; }
+  // A beat code is base64url; anything else is not a beat (and never goes into a link).
+  if (!/^[A-Za-z0-9_-]{1,2000}$/.test(code)) beat = null;
+  else try { if (code) beat = clean(await decode(code)); } catch (e) { beat = null; }
   if (!beat) {
     $("title").textContent = T.bad;
     $("note").textContent = T.badNote + " " + T.note;
     canvas.hidden = true;
     return;
   }
+  // Google Play keeps this "referrer" through the install: on its first start the app reads it
+  // and opens this beat instead of its welcome template. The utm_ fields are for Firebase.
+  const store = "https://play.google.com/store/apps/details?id=com.beatpi.app&referrer=" +
+    encodeURIComponent(`utm_source=beatpi.app&utm_medium=share_link&beat=${code}`);
+  $("store").href = store;
   document.title = "beatPi · " + (beat.name || T.untitled);
   $("title").textContent = beat.name || T.untitled;
   const hits = beat.rings.reduce((n, r) => n + r.length, 0);
@@ -266,7 +273,9 @@ canvas.setAttribute("aria-label", T.board);
     open.href = opera ? `beatpi://b/?c=${code}`
       // The old github.io address: every version of the app opens it, also those that
       // do not know beatpi.app yet.
-      : `intent://beatpiapp.github.io/beatpi-web/b/?c=${code}#Intent;scheme=https;package=com.beatpi.app;end`;
+      // Without the app, Chrome goes to the fallback: Google Play, with the beat as referrer.
+      : `intent://beatpiapp.github.io/beatpi-web/b/?c=${code}#Intent;scheme=https;package=com.beatpi.app;` +
+        `S.browser_fallback_url=${encodeURIComponent(store)};end`;
     open.hidden = false;
   }
   animate(beat);
