@@ -225,7 +225,8 @@ def home(i):
 <section class="band w-beatpi" id="beatpi"><div class="wrap duo">{beat(i)}{copy('beatpi')}</div></section>"""
     pillars = "".join(f"<div><h3>{e(t[i])}</h3><p>{e(p[i])}</p></div>" for t, p in H["pillars"])
     return head("", i, H["title"][i], H["desc"][i], '<link rel="preload" as="image" href="/img/city-wind.webp">\n') + f"""<body class="home">
-{top('', i, nav)}<main id="main">
+{top('', i, nav)}<script>{(WEB / 'js/intro.js').read_text()}</script>
+<main id="main">
 <section class="sky"><canvas id="city" aria-hidden="true"></canvas><button type="button" id="moon" aria-label="{e(H['moon'][i])}"></button>
 <div class="sky-in"><p class="word" aria-hidden="true">BEAT<b>PI</b></p><h1>{e(H['h1'][i])}</h1><p class="lead">{e(H['lead'][i])}</p>
 <div class="ctas"><a class="btn" href="#knifepi">{e(H['cta'][i])}</a><a class="btn ghost" href="{store('knifepi', i, 'home_hero')}" rel="noopener">{e(H['cta2'][i])}</a></div></div>

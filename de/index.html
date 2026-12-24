@@ -38,6 +38,49 @@
 <header class="top"><a class="brand" href="/de/" aria-label="BeatPi: Startseite"><img src="/img/logo.svg" alt="" width="30" height="30"><span>BEATPI</span></a>
 <nav class="nav" aria-label="Spiele"><a href="/de/knifepi/">KnifePi</a><a href="/de/turretpi/">TurretPi</a><a href="/de/supermarket/">Supermarket</a><a href="/de/endlessdrill/">Endless Drill</a><a href="/de/beatpi/">beatPi</a><a href="#studio">Studio</a></nav>
 <nav class="langs" aria-label="Sprache"><a href="/" hreflang="es" lang="es">ES</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/de/" hreflang="de" lang="de" aria-current=true>DE</a></nav></header>
+<script>// Intro de la portada, una vez por visita (tools/build.py la mete en el HTML para que salga antes que nada): el logo se monta (imán), el aro brilla y vuela a la cabecera.
+(() => {
+  const T = 2 / 3;    // dura un tercio menos que la original (3,25 s)
+  const target = document.querySelector('.top .brand img');
+  if (!target || !Element.prototype.animate) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try { if (sessionStorage.getItem('intro')) return; sessionStorage.setItem('intro', '1'); } catch (e) {}
+  const A = '#f2a63b', R = '#e0483e';
+  const ov = document.createElement('div');
+  ov.setAttribute('aria-hidden', 'true');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:1000;background:#07080f;display:grid;place-items:center;pointer-events:none';
+  const S = Math.min(220, innerWidth * .5);
+  ov.innerHTML = `<svg viewBox="0 0 100 100" width="${S}" height="${S}" style="overflow:visible;position:absolute;left:calc(50% - ${S / 2}px);top:calc(50% - ${S / 2}px)">
+<style>*{transform-box:fill-box;transform-origin:center}</style>
+<circle class="disc" cx="50" cy="50" r="48" fill="#1d2129"/>
+<path class="ring" d="M50 9a41 41 0 1 1 0 82a41 41 0 1 1 0-82" fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round" pathLength="100"/>
+<rect class="top" x="27" y="31" width="46" height="8" rx="4" fill="${A}"/>
+<rect class="l1" x="34" y="43" width="8" height="28" rx="4" fill="${A}"/>
+<rect class="l2" x="46" y="54" width="8" height="17" rx="4" fill="${R}"/>
+<rect class="l3" x="58" y="43" width="8" height="21" rx="4" fill="${A}"/></svg>`;
+  document.body.appendChild(ov);
+  target.style.opacity = '0';
+  const svg = ov.querySelector('svg'), q = (s) => svg.querySelector(s);
+  const O = 'cubic-bezier(.16,1,.3,1)', S2 = 'cubic-bezier(.65,0,.35,1)';
+  const opt = (duration, delay, easing = O) => ({ duration: duration * T, delay: delay * T, easing, fill: 'both' });
+  [['.top', 0], ['.l1', 90], ['.l2', 180], ['.l3', 270]].forEach(([c, a], i) =>
+    q(c).animate([{ transform: `rotate(${a}deg) translate(90px) rotate(${-a * 3}deg)`, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'none' }], opt(1300, i * 70)));
+  q('.ring').animate([{ strokeDasharray: '0 100', opacity: 0 }, { opacity: 1, offset: .05 }, { strokeDasharray: '100 0', opacity: 1 }], opt(700, 1000, S2));
+  q('.disc').animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], opt(600, 1280));
+  // brillo del aro
+  svg.animate([{ filter: 'none' }, { filter: 'drop-shadow(0 0 16px rgba(242,166,59,.75))' }, { filter: 'none' }], { duration: 800 * T, delay: 1750 * T });
+  const finish = () => { target.style.opacity = ''; ov.remove(); };
+  setTimeout(() => {
+    // vuela a su sitio en la cabecera
+    const r = target.getBoundingClientRect(), s = svg.getBoundingClientRect();
+    const dx = r.left + r.width / 2 - (s.left + s.width / 2), dy = r.top + r.height / 2 - (s.top + s.height / 2), k = r.width / s.width;
+    const fly = svg.animate([{ transform: 'none' }, { transform: `translate(${dx}px,${dy}px) scale(${k})` }], { duration: 750 * T, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
+    ov.animate([{ backgroundColor: 'rgba(7,8,15,1)' }, { backgroundColor: 'rgba(7,8,15,0)' }], { duration: 650 * T, delay: 100 * T, easing: 'ease', fill: 'forwards' });
+    fly.onfinish = finish;
+  }, 2500 * T);
+  setTimeout(() => { if (ov.isConnected) finish(); }, 5000 * T);
+})();
+</script>
 <main id="main">
 <section class="sky"><canvas id="city" aria-hidden="true"></canvas><button type="button" id="moon" aria-label="Mond: Wetter ändern"></button>
 <div class="sky-in"><p class="word" aria-hidden="true">BEAT<b>PI</b></p><h1>Android-Spiele, Pixel für Pixel gemacht</h1><p class="lead">Hier oben eine Horde ohne Ende. Darunter Gräben, Titanen und ein schlagendes Herz. Komm mit runter.</p>
@@ -74,6 +117,6 @@
 <div><h2>Datenschutz</h2><ul><li><a href="/knifepi/privacy/">KnifePi</a></li><li><a href="/turretpi/privacy/#de">TurretPi</a></li><li><a href="/supermarket/privacy/#en">Supermarket Crowd Tycoon</a></li><li><a href="/endlessdrill/privacy/#en">Endless Drill</a></li><li><a href="/beatpi/privacy/#de">beatPi</a></li></ul></div>
 <div><h2>Bedingungen</h2><ul><li><a href="/knifepi/terms/#en">KnifePi</a></li><li><a href="/turretpi/terms/#en">TurretPi</a></li><li><a href="/supermarket/terms/#en">Supermarket Crowd Tycoon</a></li><li><a href="/endlessdrill/terms/#en">Endless Drill</a></li><li><a href="/beatpi/terms/#en">beatPi</a></li></ul></div>
 </div><p class="wrap legal">© 2026 BeatPi. Google Play ist eine Marke von Google LLC.</p></footer>
-<script src="/js/site.js?v=548485b9" defer></script><script src="/knifepi/sprites.js?v=fc319367" defer></script><script src="/js/home.js?v=6c551c33" defer></script><script src="/turretpi/sim.js?v=1bd572ff" defer></script><script src="/endlessdrill/drill.js?v=a76e9c6d" defer></script><script src="/js/beat.js?v=4455936f" defer></script>
+<script src="/js/site.js?v=548485b9" defer></script><script src="/knifepi/sprites.js?v=fc319367" defer></script><script src="/js/home.js?v=6c551c33" defer></script><script src="/turretpi/sim.js?v=1bd572ff" defer></script><script src="/endlessdrill/drill.js?v=a76e9c6d" defer></script><script src="/js/beat.js?v=00c00b87" defer></script>
 </body>
 </html>
