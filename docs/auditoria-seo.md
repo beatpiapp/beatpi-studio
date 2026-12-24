@@ -61,5 +61,8 @@ Search Console tenga unas semanas de datos, conviene revisarlas.
 - `check.py` avisa de enlaces rotos, idiomas sin pareja, títulos largos o repetidos e imágenes sin texto.
 - Capturas, iconos y vídeos: `python3 tools/make_images.py`, con los repositorios de los juegos al lado.
 - Armas, zonas, jefes y personajes de KnifePi: `tools/make_web.py` del repositorio de KnifePi genera `knifepi/data.js`.
+- La avenida de la cabecera de KnifePi: `python3 tools/make_ciudad.py` (usa Godot y el repositorio de KnifePi, sin tocarlo). Escribe `knifepi/ciudad.js`, `knifepi/img/ciudad.webp` y `knifepi/img/horda.png`.
+- El mundo de Endless Drill: `node tools/make_drill.mjs` (necesita `esbuild` y el repositorio de Endless Drill). Empaqueta el generador, la luz y la física del juego en `endlessdrill/drill.js` y `mundo.js`; lo propio de la web está en `tools/drill/`.
+- Después de cualquiera de los dos, `python3 tools/build.py`.
 - Cuando se publique un juego, basta con añadir su identificador a `PLAY` en `tools/content.py`.
 - No editar a mano los `index.html` de los juegos ni de la portada: se sobrescriben. Privacidad, términos y `/beatpi/b/` sí se editan a mano.

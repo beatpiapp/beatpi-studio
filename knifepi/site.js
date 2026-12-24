@@ -1,5 +1,4 @@
-// La página de KnifePi: la cabecera es una sala del juego (cuchillos que giran y una
-// pistola que apunta sola) y los dibujos de armas, jefes y personajes salen de sprites.js.
+// La página de KnifePi: la cabecera es una sala del juego y los dibujos de armas, jefes y personajes salen de sprites.js.
 (() => {
 const S = window.KP.sprites;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,140 +21,206 @@ function floors() {
   }
 }
 
-// ------------------------------------------------------------------ the hero: a room of the game
+// ------------------------------------------------------------------ la cabecera: una avenida del juego
+// El suelo es una foto de la sala que genera el juego (tools/make_ciudad.py). Encima van, ordenados
+// por profundidad, los objetos, los zombis y el superviviente, con las medidas de la partida real.
 const cv = document.getElementById('horde'), cx = cv.getContext('2d');
-let W = 0, H = 0, SC = 3, narrow = false;
+const R = window.KP.room, HS = R.sprites, TILT = .75, TOP = 40;    // el suelo se ve inclinado, como en el juego
+const floor = new Image(), art = new Image();
+const sy = (y) => TOP + y * TILT;
+let W = 0, H = 0, fx = .5, fy = .5;
 function size() {
-  const r = cv.getBoundingClientRect(); const d = Math.min(devicePixelRatio || 1, 2);
-  SC = r.width < 520 ? 2 : r.width < 1000 ? 3 : 4;
-  narrow = r.width < 600;    // a phone: the title fills the middle, he walks about above it
-  cv.width = Math.ceil(r.width * d / SC); cv.height = Math.ceil(r.height * d / SC);
-  W = cv.width; H = cv.height;
+  const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 3);
+  const k = Math.max(1, Math.round(Math.min(r.width * d / 270, r.height * d / 250)));    // 270 px de ancho en el móvil, como en el juego
+  W = cv.width = Math.ceil(r.width * d / k); H = cv.height = Math.ceil(r.height * d / k);
+  const wide = r.width > 820; fx = wide ? .8 : .5; fy = wide ? .5 : .3;    // el sitio que deja libre el título
 }
-new ResizeObserver(size).observe(cv); size();
-const P = { x: 0, y: 0, tx: null, ty: null, face: 1, aim: 0, cool: 0, flash: 0, recoil: 0 };
-let zs = [], splats = [], pops = [], bullets = [], kills = 0, spin = 0, spawn = 0, clock = 0, idle = 0;
-// a mouse leads him; a finger taps where he goes (dragging still scrolls the page)
-const goTo = (e) => { const r = cv.getBoundingClientRect(); P.tx = (e.clientX - r.left) / r.width * W; P.ty = (e.clientY - r.top) / r.height * H; idle = e.pointerType === 'mouse' ? 3 : 5; };
-cv.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') goTo(e); });
-cv.addEventListener('pointerdown', goTo);
-const RING = 24, KNIVES = 3, RANGE = 120;
-const KINDS = [['walker', 14, 2], ['runner', 26, 1], ['brute', 10, 4]];
-function newZombie() {
-  const side = Math.floor(Math.random() * 4); let x, y;
-  if (side < 2) { x = side ? W + 12 : -12; y = Math.random() * H; } else { x = Math.random() * W; y = side === 2 ? -10 : H + 24; }
-  const k = KINDS[Math.random() < .55 ? 0 : Math.random() < .6 ? 1 : 2];
-  zs.push({ x, y, kind: k[0], sp: k[1] * (0.8 + Math.random() * .4), hp: k[2], f: Math.random() * 4, hit: 0 });
-}
-function hurt(z, push) {
-  z.hp--; z.hit = .18; z.x += push.x; z.y += push.y;
-  if (z.hp > 0) return;
-  z.dead = true; kills++;
-  splats.push({ x: z.x, y: z.y, n: 'splat_' + (kills % 5), a: 1 });
-  pops.push({ x: z.x, y: z.y - 22, v: -30, a: 1, coin: kills % 3 === 0 });
-}
-function step(dt) {
-  clock += dt; spin += dt * 5; idle -= dt;
-  if (P.tx === null || idle < 0) {
-    P.tx = W / 2 + Math.cos(clock * .5) * W * (narrow ? .3 : .22);
-    P.ty = narrow ? H * .24 + Math.sin(clock * .8) * H * .07 : H * .42 + Math.sin(clock * .8) * H * .14;
-  }
-  const ox = P.x;
-  P.x += (P.tx - P.x) * Math.min(1, dt * 4); P.y += (P.ty - P.y) * Math.min(1, dt * 4);
-  const moving = Math.abs(P.x - ox) > .05;
-  spawn -= dt; if (spawn < 0 && zs.length < 28) { newZombie(); spawn = .32; }
-  // the pistol: it turns to the nearest zombie in reach, else where you walk, and fires once it points at it
-  let near = null, nd = RANGE;
-  for (const z of zs) { const d = Math.hypot(z.x - P.x, z.y - P.y); if (d < nd) { nd = d; near = z; } }
-  const want = near ? Math.atan2(near.y - 8 - (P.y - 8), near.x - P.x) : (moving ? Math.atan2(P.ty - P.y, P.tx - P.x) : P.aim);
-  let diff = Math.atan2(Math.sin(want - P.aim), Math.cos(want - P.aim));
-  P.aim += diff * Math.min(1, dt * 14);
-  P.face = Math.cos(P.aim) >= 0 ? 1 : -1;
-  P.cool -= dt; P.flash = Math.max(0, P.flash - dt); P.recoil = Math.max(0, P.recoil - dt * 6);
-  if (near && P.cool <= 0 && Math.abs(diff) < .2) {
-    P.cool = .55; P.flash = .06; P.recoil = 1;
-    const dx = Math.cos(P.aim), dy = Math.sin(P.aim);
-    bullets.push({ x: P.x + dx * 14, y: P.y - 8 + dy * 14, vx: dx * 300, vy: dy * 300, life: .5 });
-  }
-  for (const b of bullets) {
-    b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
-    for (const z of zs) if (!z.dead && Math.hypot(z.x - b.x, z.y - 10 - b.y) < 7) { hurt(z, { x: b.vx * .02, y: b.vy * .02 }); b.life = 0; break; }
-  }
-  bullets = bullets.filter((b) => b.life > 0);
-  for (const z of zs) {
-    const dx = P.x - z.x, dy = P.y - z.y, d = Math.hypot(dx, dy) || 1;
-    z.x += dx / d * z.sp * dt; z.y += dy / d * z.sp * dt; z.f += dt * 6; z.left = dx < 0; z.hit = Math.max(0, z.hit - dt);
-    if (!z.dead && d < RING + 5 && z.hit <= 0) hurt(z, { x: -dx / d * 10, y: -dy / d * 10 });
-  }
-  zs = zs.filter((z) => !z.dead && z.x > -40 && z.x < W + 40 && z.y > -40 && z.y < H + 60);
-  for (const s of splats) s.a -= dt * .12; splats = splats.filter((s) => s.a > 0).slice(-40);
-  for (const p of pops) { p.y += p.v * dt; p.a -= dt * 1.2; } pops = pops.filter((p) => p.a > 0);
-  document.getElementById('kills').textContent = kills;
-}
-const blit = (n, x, y) => { const r = S[n]; if (r) cx.drawImage(sheet, r[0], r[1], r[2], r[3], Math.round(x - r[2] / 2), Math.round(y - r[3]), r[2], r[3]); };
-function draw() {
-  cx.imageSmoothingEnabled = false;
-  for (let y = 0; y < H; y += 16) for (let x = 0; x < W; x += 16) {
-    const r = S['floor_hosp_' + (((x * 7 + y * 13) / 16) % 4 | 0)] || S.floor_hosp_0;
-    if (r) cx.drawImage(sheet, r[0], r[1], 16, 16, x, y, 16, 16);
-  }
-  cx.fillStyle = 'rgba(14,16,19,.45)'; cx.fillRect(0, 0, W, H);
-  for (const s of splats) { cx.globalAlpha = Math.min(1, s.a); const r = S[s.n]; if (r) cx.drawImage(sheet, r[0], r[1], r[2], r[3], s.x - r[2] / 2, s.y - r[3] / 2, r[2], r[3]); }
-  cx.globalAlpha = 1;
-  const things = zs.map((z) => ({ y: z.y, d: () => { if (z.hit > 0) cx.filter = 'brightness(2.4)'; blit(`${z.kind}_${z.left ? 'l' : 'r'}_${z.f % 4 | 0}`, z.x, z.y); cx.filter = 'none'; } }));
-  things.push({ y: P.y, d: drawSurvivor });
-  things.sort((a, b) => a.y - b.y).forEach((o) => o.d());
-  // bullets: a bright head and a short hot trail
-  for (const b of bullets) {
-    cx.strokeStyle = 'rgba(242,196,58,.6)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(b.x - b.vx * .025, b.y - b.vy * .025); cx.lineTo(b.x, b.y); cx.stroke();
-    cx.fillStyle = '#fff6c0'; cx.fillRect(Math.round(b.x) - 1, Math.round(b.y) - 1, 2, 2);
-  }
-  for (const p of pops) {
-    cx.globalAlpha = Math.max(0, p.a); cx.font = '8px "TurretPi Start"';
-    cx.fillStyle = '#0a0b0d'; cx.fillText('+1', p.x - 7, p.y + 1); cx.fillStyle = '#f2c43a'; cx.fillText('+1', p.x - 8, p.y);
-    if (p.coin) { const r = S.ui_coin; cx.drawImage(sheet, r[0], r[1], r[2], r[3], p.x + 8, p.y - 8, r[2], r[3]); }
-  }
-  cx.globalAlpha = 1;
-}
-function drawSurvivor() {
-  cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(P.x, P.y, 7, 3, 0, 0, 7); cx.fill();
-  const walking = Math.hypot(P.tx - P.x, P.ty - P.y) > 1;
-  blit(`player_walk_${P.face > 0 ? 'r' : 'l'}_${walking ? (clock * 8 % 4 | 0) : 0}`, P.x, P.y);
-  // the pistol in the hand, turned to where it aims (flipped when it points left)
-  const r = S.g_pistol;
-  if (r) {
-    const dx = Math.cos(P.aim), dy = Math.sin(P.aim) * .75;
-    cx.save(); cx.translate(Math.round(P.x + dx * (3 - P.recoil * 2)), Math.round(P.y - 8 + dy * (3 - P.recoil * 2)));
-    cx.rotate(Math.atan2(dy, dx)); if (dx < 0) cx.scale(1, -1);
-    cx.drawImage(sheet, r[0], r[1], r[2], r[3], -1, -r[3] / 2, r[2], r[3]); cx.restore();
-    if (P.flash > 0) {
-      const mx = P.x + dx * (r[2] + 3), my = P.y - 8 + dy * (r[2] + 3);
-      cx.fillStyle = 'rgba(255,217,77,.85)'; cx.beginPath(); cx.arc(mx, my, 3, 0, 7); cx.fill();
-      cx.fillStyle = '#fffbe0'; cx.beginPath(); cx.arc(mx, my, 1.5, 0, 7); cx.fill();
-    }
-  }
-  // the ring of knives
-  cx.strokeStyle = 'rgba(242,196,58,.18)'; cx.beginPath(); cx.ellipse(P.x, P.y - 9, RING, RING * .55, 0, 0, 7); cx.stroke();
-  const k = S.w_knife;
-  for (let i = 0; i < KNIVES; i++) {
-    const a = spin + i * Math.PI * 2 / KNIVES, kx = P.x + Math.cos(a) * RING * .45, ky = P.y - 9 + Math.sin(a) * RING * .25;
-    cx.save(); cx.translate(kx, ky); cx.rotate(Math.atan2(Math.sin(a) * .55, Math.cos(a)));
-    cx.drawImage(sheet, k[0], k[1], k[2], k[3], 0, -k[3] / 2, k[2], k[3]); cx.restore();
-  }
-}
-let last = 0, heroOn = true;
-new IntersectionObserver((es) => { heroOn = es[0].isIntersecting; }).observe(cv);
-function loop(now) {
-  const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
-  if (heroOn) { step(reduce ? dt * .3 : dt); draw(); }
-  requestAnimationFrame(loop);
+size();
+
+// ---- la sala: lo que no se puede atravesar
+const solid = R.ob.map((o) => ({ n: o[0], x: o[1], y: o[2], w: o[3], h: o[4] }));
+for (const [x, y] of R.barrels) solid.push({ n: 'barrel', x: x - 5, y: y - 6, w: 10, h: 6 });
+const hits = (x, y, r) => { for (const o of solid) if (x > o.x - r && x < o.x + o.w + r && y > o.y - r && y < o.y + o.h + r) return o; return null; };
+const inside = (x, y, r) => x > R.x0 + r && x < R.x1 - r && y > r && y < R.depth - r;
+/** anda (vx, vy) resbalando por los objetos; si choca de frente, lo rodea por un lado */
+function walk(a, vx, vy, dt, r) {
+  const free = (x, y) => inside(x, y, r) && !hits(x, y, r), nx = a.x + vx * dt, ny = a.y + vy * dt, sp = Math.hypot(vx, vy) * dt;
+  if (free(nx, ny)) { a.x = nx; a.y = ny; a.side = 0; return true; }
+  a.side = a.side || (Math.random() < .5 ? 1 : -1);
+  if (Math.abs(vx) > Math.abs(vy) ? free(nx, a.y) : false) { a.x = nx; return true; }
+  if (Math.abs(vy) >= Math.abs(vx) ? free(a.x, ny) : false) { a.y = ny; return true; }
+  if (Math.abs(vx) > Math.abs(vy)) { if (free(a.x, a.y + sp * a.side)) { a.y += sp * a.side; return true; } }
+  else if (free(a.x + sp * a.side, a.y)) { a.x += sp * a.side; return true; }
+  a.side = -a.side; return false;
 }
 
-sheet.onload = () => {
-  P.x = W / 2; P.y = narrow ? H * .24 : H * .45;
-  for (let i = 0; i < 12; i++) newZombie();
-  document.querySelectorAll('canvas[data-s]').forEach(paint); floors();
-  requestAnimationFrame(loop);
-};
+const P = { x: 0, y: 0, tx: 0, ty: 0, aim: 0, cool: 0, flash: 0, recoil: 0, moving: false, bored: 0 };
+let zs = [], splats = [], bits = [], pops = [], bullets = [], kills = 0, spin = 0, spawn = 0, clock = 0, led = 0, lead = null, target = null, camX = 0, camY = 0;
+// el ratón lo guía; con el dedo, va a donde se toca (arrastrar sigue moviendo la página)
+const goTo = (e) => { const r = cv.getBoundingClientRect(); lead = [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; led = e.pointerType === 'mouse' ? 3 : 5; };
+cv.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') goTo(e); });
+cv.addEventListener('pointerdown', goTo);
+
+const RINGS = [{ n: 'w_knife', c: 3, r0: 8, v: 4.6 }, { n: 'w_machete', c: 2, r0: 27, v: -3.8 }];
+const REACH = 27 + HS.w_machete[2] - 2, RANGE = 150;
+// velocidad, vida, radio y color de cada zombi: los del juego (Cfg.ZOMBIES)
+const KINDS = { walker: [28, 1, 5, '#6a6a8e', 6], runner: [55, 1, 4.5, '#c0452f', 12], brute: [19, 3, 8, '#3f5a68', 4] };
+function pickSpot() {
+  const x0 = Math.max(R.x0 + 30, W * fx), x1 = Math.min(R.x1 - 30, R.w - W * (1 - fx)), y0 = Math.max(30, (H * fy - TOP) / TILT), y1 = Math.min(R.depth - 30, (R.h - H * (1 - fy) - TOP) / TILT);
+  for (let i = 0; i < 40; i++) {
+    const a = Math.random() * 6.283, d = 90 + Math.random() * 170, x = Math.min(Math.max(P.x + Math.cos(a) * d, Math.min(x0, R.w / 2)), Math.max(x1, R.w / 2)), y = Math.min(Math.max(P.y + Math.sin(a) * d, Math.min(y0, R.depth / 2)), Math.max(y1, R.depth / 2));
+    if (!hits(x, y, 12) && Math.hypot(x - P.x, y - P.y) > 60) { P.tx = x; P.ty = y; break; }
+  }
+  P.bored = 0;
+}
+function newZombie(near) {
+  // fuera de la pantalla, pero no muy lejos
+  for (let i = 0; i < 20; i++) {
+    const a = Math.random() * 6.283, x = near ? P.x + Math.cos(a) * (70 + Math.random() * W * .5) : camX + W / 2 + Math.cos(a) * (W * .62), y = near ? P.y + Math.sin(a) * (70 + Math.random() * H * .6) : (camY + H / 2 + Math.sin(a) * (H * .66) - TOP) / TILT;
+    if (!inside(x, y, 10) || hits(x, y, 9)) continue;
+    const u = Math.random(), k = u < .62 ? 'walker' : u < .86 ? 'runner' : 'brute', K = KINDS[k];
+    zs.push({ x, y, k, n: k === 'walker' ? ['walker', 'walker_b', 'walker_c'][Math.random() * 3 | 0] : k, sp: K[0] * (.9 + Math.random() * .2), hp: K[1], full: K[1], r: K[2], fps: K[4], f: Math.random() * 4, hit: 0, kx: 0, ky: 0 });
+    return;
+  }
+}
+function hurt(z, dx, dy, force) {
+  z.hp--; z.hit = .2; z.kx = dx * force; z.ky = dy * force;
+  const col = KINDS[z.k][3], dead = z.hp <= 0;
+  for (let i = 0; i < (dead ? 12 : 4); i++) { const a = Math.random() * 6.283, s = 20 + Math.random() * 60; bits.push({ x: z.x, y: z.y, z: 9, vx: Math.cos(a) * s + dx * 40, vy: Math.sin(a) * s + dy * 40, vz: 30 + Math.random() * 60, c: i % 3 ? '#8e1b1b' : i % 2 ? col : '#7fae4a', life: .5 + Math.random() * .5 }); }
+  if (!dead) return;
+  z.dead = true; kills++;
+  splats.push([z.x, z.y, 'splat_' + (Math.random() * 5 | 0)]); if (splats.length > 160) splats.shift();
+  if (kills % 3 === 0) pops.push({ x: z.x, y: z.y, z: 14, v: 34, a: 1 });
+}
+function step(dt) {
+  clock += dt; led -= dt;
+  if (lead && led > 0) { P.tx = lead[0] + camX; P.ty = (lead[1] + camY - TOP) / TILT; }
+  else if (Math.hypot(P.tx - P.x, P.ty - P.y) < 8 || (P.bored += dt) > 5) pickSpot();
+  // anda a donde va, apartándose de los que tiene encima
+  let dx = P.tx - P.x, dy = P.ty - P.y, d = Math.hypot(dx, dy); P.moving = d > 4;
+  if (P.moving) {
+    dx /= d; dy /= d;
+    for (const z of zs) { const ex = P.x - z.x, ey = P.y - z.y, e = Math.hypot(ex, ey); if (e < 34) { dx += ex / e * .7; dy += ey / e * .7; } }
+    d = Math.hypot(dx, dy) || 1;
+    if (!walk(P, dx / d * 62, dy / d * 62, dt, 5)) P.bored += dt * 4;
+  }
+  camera(1 - Math.exp(-7 * dt));
+  spawn -= dt; if (spawn < 0 && zs.length < 34) { newZombie(); spawn = .28; }
+
+  // la pistola: gira hacia el más cercano y dispara cuando lo tiene delante
+  target = null; let nd = RANGE;
+  for (const z of zs) { const e = Math.hypot(z.x - P.x, z.y - P.y); if (e < nd) { nd = e; target = z; } }
+  const want = target ? Math.atan2(target.y - P.y, target.x - P.x) : P.moving ? Math.atan2(dy, dx) : P.aim;
+  const diff = Math.atan2(Math.sin(want - P.aim), Math.cos(want - P.aim)); P.aim += diff * (1 - Math.exp(-25 * dt));
+  P.cool -= dt; P.flash = Math.max(0, P.flash - dt); P.recoil = Math.max(0, P.recoil - dt * 6);
+  if (target && P.cool <= 0 && Math.abs(diff) < .2) {
+    P.cool = .6; P.flash = .06; P.recoil = 1;
+    const c = Math.cos(P.aim), s = Math.sin(P.aim); bullets.push({ x: P.x + c * 14, y: P.y + s * 14, c, s, life: .55, last: null });
+  }
+  for (const b of bullets) {
+    b.x += b.c * 380 * dt; b.y += b.s * 380 * dt; b.life -= dt;
+    const o = hits(b.x, b.y, 0); if (o) { b.life = 0; for (let i = 0; i < 4; i++) bits.push({ x: b.x, y: b.y, z: 8, vx: -b.c * 40 + Math.random() * 40 - 20, vy: -b.s * 40 + Math.random() * 40 - 20, vz: 30, c: '#ffd76a', life: .2 }); continue; }
+    for (const z of zs) if (!z.dead && z !== b.last && Math.hypot(z.x - b.x, z.y - b.y) < z.r + 4) { hurt(z, b.c, b.s, 70); if (b.last) { b.life = 0; break; } b.last = z; }    // cada bala atraviesa a uno
+  }
+  bullets = bullets.filter((b) => b.life > 0);
+
+  spin += dt;
+  for (const z of zs) {
+    if (z.dead) continue;
+    const ex = P.x - z.x, ey = P.y - z.y, e = Math.hypot(ex, ey) || 1; z.hit = Math.max(0, z.hit - dt); z.f += dt * z.fps; z.left = ex < 0;
+    let vx = ex / e * z.sp, vy = ey / e * z.sp;
+    for (const q of zs) if (q !== z) { const qx = z.x - q.x, qy = z.y - q.y, m = z.r + q.r, D = qx * qx + qy * qy; if (D < m * m && D > .01) { const l = Math.sqrt(D); vx += qx / l * 14; vy += qy / l * 14; } }
+    if (z.hit > .08) { vx = z.kx; vy = z.ky; }
+    if (e > 9 || z.hit > .08) walk(z, vx, vy, dt, Math.min(z.r, 5));
+    if (z.hit > 0) continue;
+    // las hojas: tocan donde están, no en todo el círculo
+    for (const g of RINGS) {
+      const l = HS[g.n][2] - 2; if (e < g.r0 - z.r || e > g.r0 + l + z.r) continue;
+      const a = Math.atan2(-ey, -ex); let cut = false;
+      for (let i = 0; i < g.c; i++) { const q = spin * g.v + i * 6.283 / g.c, f = Math.atan2(Math.sin(a - q), Math.cos(a - q)); if (Math.abs(f) * e < z.r + 3) cut = true; }
+      if (cut) { hurt(z, -ex / e, -ey / e, 90); break; }
+    }
+  }
+  zs = zs.filter((z) => !z.dead && Math.abs(z.x - P.x) < W * 1.1 && Math.abs(z.y - P.y) < H * 1.7);
+  for (const b of bits) { b.life -= dt; b.vz -= 260 * dt; b.z = Math.max(0, b.z + b.vz * dt); if (b.z > 0) { b.x += b.vx * dt; b.y += b.vy * dt; } } bits = bits.filter((b) => b.life > 0);
+  for (const p of pops) { p.z += p.v * dt; p.v -= 60 * dt; p.a -= dt * 1.1; } pops = pops.filter((p) => p.a > 0);
+}
+function camera(k) {
+  camX += (Math.min(Math.max(P.x - W * fx, 0), Math.max(0, R.w - W)) - camX) * k;
+  camY += (Math.min(Math.max(sy(P.y) - 10 - H * fy, 0), Math.max(0, R.h - H)) - camY) * k;
+}
+const blit = (n, x, y) => { const r = HS[n]; cx.drawImage(art, r[0], r[1], r[2], r[3], Math.round(x - r[2] / 2), Math.round(y - r[3] + 1), r[2], r[3]); };
+const mote = Array.from({ length: 18 }, () => [Math.random(), Math.random(), Math.random() * 6]);
+function draw() {
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.imageSmoothingEnabled = false; cx.fillStyle = '#0c0e10'; cx.fillRect(0, 0, W, H);
+  // (una sala más pequeña que la pantalla se queda en medio)
+  const ox = W > R.w ? (R.w - W) / 2 : camX, oy = H > R.h ? (R.h - H) / 2 : camY; cx.translate(-Math.round(ox), -Math.round(oy));
+  cx.drawImage(floor, 0, 0);
+  for (const [x, y, n] of splats) blit(n, x, sy(y) + 4);
+  const seen = (x, y, m) => x > ox - m && x < ox + W + m && y > oy - m && y < oy + H + m + 20;
+  const shadow = (x, y, big) => { const r = HS[big ? 'shadow_big' : 'shadow']; cx.drawImage(art, r[0], r[1], r[2], r[3], Math.round(x - r[2] / 2), Math.round(sy(y) - r[3] / 2 + .5), r[2], r[3]); };
+  for (const z of zs) shadow(z.x, z.y, z.k === 'brute');
+  shadow(P.x, P.y);
+  if (target) {    // las cuatro esquinas sobre el blanco
+    const r = Math.round(target.r + 4), ry = Math.round(r * TILT), X = Math.round(target.x), Y = Math.round(sy(target.y)); cx.fillStyle = 'rgba(255,110,64,.9)';
+    for (const a of [-1, 1]) for (const b of [-1, 1]) { cx.fillRect(X + a * r - (a > 0 ? 2 : 0), Y + b * ry, 3, 1); cx.fillRect(X + a * r, Y + b * ry - (b > 0 ? 2 : 0), 1, 3); }
+  }
+  const things = [];
+  for (const o of solid) { const x = o.x + o.w / 2, y = o.y + o.h; if (seen(x, sy(y), 60)) things.push([sy(y), () => blit(o.n, x, sy(y))]); }
+  for (const z of zs) things.push([sy(z.y), () => {
+    blit(`${z.n}${z.hit > .1 ? '_flash' : ''}_${z.left ? 'l' : 'r'}_${z.f % 4 | 0}`, z.x, sy(z.y));
+    if (z.hp < z.full) { const X = Math.round(z.x - 9), Y = Math.round(sy(z.y) - 30); cx.fillStyle = '#0c0e10'; cx.fillRect(X, Y, 18, 4); cx.fillStyle = '#8fd050'; cx.fillRect(X + 1, Y + 1, Math.round(16 * z.hp / z.full), 2); }
+  }]);
+  things.push([sy(P.y), survivor]);
+  for (const g of RINGS) for (let i = 0; i < g.c; i++) { const a = spin * g.v + i * 6.283 / g.c; things.push([sy(P.y + Math.sin(a) * (g.r0 + 8)), () => blade(g, a)]); }
+  things.sort((a, b) => a[0] - b[0]); for (const t of things) t[1]();
+  for (const b of bullets) {
+    const X = b.x, Y = sy(b.y) - 8, c = b.c, s = b.s * TILT;
+    for (const [l, w, col] of [[16, 3, 'rgba(255,170,50,.35)'], [11, 2, 'rgba(255,214,110,.8)'], [5, 2, '#fffbe0']]) { cx.strokeStyle = col; cx.lineWidth = w; cx.beginPath(); cx.moveTo(X - c * l, Y - s * l); cx.lineTo(X, Y); cx.stroke(); }
+  }
+  for (const b of bits) { cx.fillStyle = b.c; cx.fillRect(Math.round(b.x), Math.round(sy(b.y) - b.z), 2, 2); }
+  for (const p of pops) { cx.globalAlpha = Math.min(1, p.a * 2); blit('ui_coin', p.x, sy(p.y) - p.z); }
+  cx.globalAlpha = 1; cx.fillStyle = 'rgba(255,255,230,.35)';    // el polvo en el aire
+  for (const m of mote) cx.fillRect(Math.round(ox + ((m[0] * W + clock * 4 + Math.sin(clock + m[2]) * 6) % W)), Math.round(oy + (((m[1] * H - clock * 3) % H) + H) % H), 1, 1);
+}
+/** una hoja y las dos sombras que deja al girar */
+function blade(g, a) {
+  const r = HS[g.n], s = Math.sign(g.v);
+  for (const [k, al] of [[2, .15], [1, .35], [0, 1]]) {
+    const q = a - s * .14 * k, c = Math.cos(q), v = Math.sin(q) * TILT;
+    cx.save(); cx.globalAlpha = al; cx.translate(P.x + c * g.r0, sy(P.y) - 7 + v * g.r0); cx.rotate(Math.atan2(v, c)); cx.scale(Math.hypot(c, v), s);
+    cx.drawImage(art, r[0], r[1], r[2], r[3], -1, -r[3] / 2, r[2], r[3]); cx.restore();
+  }
+}
+function survivor() {
+  const c = Math.cos(P.aim), s = Math.sin(P.aim) * TILT, side = c >= 0 ? 'r' : 'l', X = P.x, Y = sy(P.y);
+  blit(P.moving ? `player_walk_${side}_${clock * 9 % 4 | 0}` : `player_idle_${side}_${clock * 2 % 2 | 0}`, X, Y);
+  const r = HS.g_pistol, k = 3 - P.recoil * 2, l = Math.hypot(c, s);
+  cx.save(); cx.translate(X + c / l * k, Y - 8 + s / l * k); cx.rotate(Math.atan2(s, c)); if (c < 0) cx.scale(1, -1);
+  cx.drawImage(art, r[0], r[1], r[2], r[3], -1, -r[3] / 2, r[2], r[3]);
+  if (P.flash > 0) { cx.fillStyle = 'rgba(255,217,77,.8)'; cx.beginPath(); cx.arc(r[2] + 1, 0, 4, 0, 7); cx.fill(); cx.fillStyle = '#ffffd9'; cx.beginPath(); cx.arc(r[2] + 1, 0, 2, 0, 7); cx.fill(); }
+  cx.restore();
+}
+let last = 0, raf = 0, heroOn = true, ready = false, shown = -1;
+const counter = document.getElementById('kills');
+function loop(now) {
+  raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+  step(dt); draw(); if (shown !== kills) counter.textContent = shown = kills;
+  play();
+}
+function play() { if (!raf && ready && !reduce && heroOn && !document.hidden) raf = requestAnimationFrame(loop); }
+const wake = () => { last = performance.now(); play(); };
+new IntersectionObserver((es) => { heroOn = es[es.length - 1].isIntersecting; wake(); }).observe(cv);
+document.addEventListener('visibilitychange', wake);
+new ResizeObserver(() => { const w = W, h = H; size(); if (ready && (w !== W || h !== H)) { camera(1); draw(); } else if (ready) draw(); }).observe(cv);
+Promise.all([floor, art].map((im, i) => { im.src = ['/knifepi/img/ciudad.webp', '/knifepi/img/horda.png'][i]; return im.decode(); })).then(() => {
+  P.x = R.w * .62; P.y = R.depth * .5; while (hits(P.x, P.y, 14)) P.x += 6;
+  pickSpot(); camera(1);
+  for (let i = 0; i < 16; i++) newZombie(true);
+  for (let i = 0; i < 90; i++) step(1 / 30);
+  ready = true; draw(); counter.textContent = kills; wake();
+});
+
+sheet.onload = () => { document.querySelectorAll('canvas[data-s]').forEach(paint); floors(); };
 sheet.src = '/knifepi/img/sprites.png';
 })();

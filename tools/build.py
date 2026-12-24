@@ -294,7 +294,7 @@ def game(slug, i):
     nav = [(path(s, i), GAMES[s]["name"] if s != "supermarket" else "Supermarket") for s in SLUGS]
     scripts, media, body = [], "", ""
     if slug == "knifepi":
-        scripts = ["/knifepi/sprites.js", "/knifepi/site.js"]
+        scripts = ["/knifepi/sprites.js", "/knifepi/ciudad.js", "/knifepi/site.js"]
         media = f'<canvas id="horde" aria-label="{e(KP["canvas"][i])}" role="img"></canvas>'
         sub = '<nav class="sub">' + "".join(f'<a href="#{h}">{e(t[i])}</a>' for h, t in KP["nav"]) + "</nav>"
         body = sub + kp_body(i)
