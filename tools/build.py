@@ -250,7 +250,9 @@ def shot_list(slug, i):
 
 
 def rail(slug, i):
-    return f'<section class="rail" aria-label="{e(UI["shots"][i])}" tabindex="0">' + "".join(f"<figure>{img(s, a, n > 3)}</figure>" for n, (s, a) in enumerate(shot_list(slug, i))) + "</section>"
+    btn = lambda n, t: f'<button type="button" class="arrow" data-go="{n}" aria-label="{e(t[i])}" hidden><svg width="20" height="28" viewBox="0 0 5 7" aria-hidden="true"><path d="M0 0h2v1h1v1h1v1h1v1H4v1H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z"/></svg></button>'
+    arrows = btn(-1, ("Anterior", "Previous", "Zurück")) + btn(1, ("Siguiente", "Next", "Weiter"))
+    return f'<section class="reel" aria-label="{e(UI["shots"][i])}"><div class="rail" tabindex="0" role="group" aria-label="{e(UI["shots"][i])}">' + "".join(f"<figure>{img(s, a, n > 3)}</figure>" for n, (s, a) in enumerate(shot_list(slug, i))) + f"</div>{arrows}</section>"
 
 
 def feats(d, i):

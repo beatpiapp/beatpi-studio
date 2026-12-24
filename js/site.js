@@ -10,6 +10,18 @@
     vids.forEach((v) => io.observe(v));
   }
 
+  // capturas: flechas, y con el ratón también se arrastran (en el móvil basta el dedo)
+  for (const reel of document.querySelectorAll('.reel')) {
+    const r = reel.querySelector('.rail'), arrows = reel.querySelectorAll('.arrow'); let x0 = 0, s0 = 0, held = false;
+    const upd = () => { const max = r.scrollWidth - r.clientWidth; reel.classList.toggle('moves', max > 4); arrows.forEach((a) => { a.hidden = a.dataset.go < 0 ? r.scrollLeft < 8 : r.scrollLeft > max - 8; }); };
+    arrows.forEach((a) => a.addEventListener('click', () => { const w = r.children[1].offsetLeft - r.children[0].offsetLeft; r.scrollBy({ left: a.dataset.go * w * Math.max(1, Math.floor(r.clientWidth * .6 / w)), behavior: reduce ? 'auto' : 'smooth' }); }));
+    r.addEventListener('dragstart', (e) => e.preventDefault());
+    r.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; held = true; x0 = e.clientX; s0 = r.scrollLeft; r.setPointerCapture(e.pointerId); r.classList.add('drag'); });
+    r.addEventListener('pointermove', (e) => { if (held) r.scrollLeft = s0 - (e.clientX - x0); });
+    for (const n of ['pointerup', 'pointercancel']) r.addEventListener(n, () => { held = false; r.classList.remove('drag'); });
+    r.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); addEventListener('load', upd); upd();
+  }
+
   // si el navegador habla otro de nuestros idiomas, se ofrece (nunca se redirige: los buscadores deben ver cada página)
   const HEY = { es: 'Ver esta página en español', en: 'View this page in English', de: 'Diese Seite auf Deutsch ansehen' };
   let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) { /* ventana privada */ }
