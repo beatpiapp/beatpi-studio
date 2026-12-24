@@ -3,172 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Supermarket Crowd Tycoon · Simulador de supermercado para Android | BeatPi</title>
-<meta name="description" content="Supermarket Crowd Tycoon: simulador tycoon de supermercado para Android. Diseña el plano de tu tienda, observa a cientos de clientes, analiza mapas de calor e informes y gana 3 estrellas en cada escenario.">
-<meta property="og:title" content="Supermarket Crowd Tycoon">
-<meta property="og:description" content="Diseña tu súper, observa a la multitud y convierte cada pasillo en ventas.">
-<meta property="og:image" content="https://beatpi.app/supermarket/img/scene.jpg">
+<title>Supermarket Crowd Tycoon: simulador de supermercado</title>
+<meta name="description" content="Diseña tu supermercado, observa a cientos de clientes y convierte cada pasillo en ventas. Tycoon para Android con mapas de calor y campaña sin conexión.">
 <link rel="canonical" href="https://beatpi.app/supermarket/">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" hreflang="es" href="https://beatpi.app/supermarket/">
+<link rel="alternate" hreflang="en" href="https://beatpi.app/en/supermarket/">
+<link rel="alternate" hreflang="de" href="https://beatpi.app/de/supermarket/">
+<link rel="alternate" hreflang="x-default" href="https://beatpi.app/en/supermarket/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b0d1a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BeatPi">
 <meta property="og:url" content="https://beatpi.app/supermarket/">
+<meta property="og:title" content="Supermarket Crowd Tycoon: simulador de supermercado">
+<meta property="og:description" content="Diseña tu supermercado, observa a cientos de clientes y convierte cada pasillo en ventas. Tycoon para Android con mapas de calor y campaña sin conexión.">
+<meta property="og:image" content="https://beatpi.app/img/og/supermarket.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Supermarket Crowd Tycoon">
 <meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Supermarket Crowd Tycoon">
-<meta name="twitter:description" content="Supermarket Crowd Tycoon: simulador tycoon de supermercado para Android. Diseña el plano de tu tienda, observa a cientos de clientes, analiza mapas de calor e informes y gana 3 estrellas en cada escenario.">
-<meta name="twitter:image" content="https://beatpi.app/supermarket/img/scene.jpg">
-<link rel="apple-touch-icon" href="img/icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "MobileApplication"], "name": "Supermarket Crowd Tycoon", "url": "https://beatpi.app/supermarket/", "image": "https://beatpi.app/supermarket/img/scene.jpg", "description": "Supermarket Crowd Tycoon: simulador tycoon de supermercado para Android. Diseña el plano de tu tienda, observa a cientos de clientes, analiza mapas de calor e informes y gana 3 estrellas en cada escenario.", "genre": ["Simulación", "Tycoon", "Gestión"], "gamePlatform": "Android", "operatingSystem": "Android", "applicationCategory": "GameApplication", "inLanguage": ["es", "en", "de"], "author": {"@type": "Organization", "name": "BeatPi", "url": "https://beatpi.app/"}, "publisher": {"@type": "Organization", "name": "BeatPi", "url": "https://beatpi.app/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BeatPi", "item": "https://beatpi.app/"}, {"@type": "ListItem", "position": 2, "name": "Supermarket Crowd Tycoon", "item": "https://beatpi.app/supermarket/"}]}</script>
-<meta name="theme-color" content="#0e1013">
-<link rel="icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap">
-<link rel="stylesheet" href="../site.css?v=a9afbeef">
-<style>
-  .t-hero { position: relative; overflow: hidden; border-bottom: 4px solid var(--slab); background: #23262b url(img/scene.jpg) center/cover; image-rendering: pixelated; }
-  .t-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,16,19,.55), rgba(14,16,19,.92) 85%); }
-  .t-hero .wrap { position: relative; padding-block: clamp(60px, 12vw, 120px) 40px; }
-  .t-logo { font: clamp(34px, 8.5vw, 80px)/1 var(--f-pixel); color: var(--amber); margin: 0; letter-spacing: 2px;
-    text-shadow: 0 4px 0 var(--amber-d), 0 8px 0 var(--slab), 7px 7px 0 rgba(184,36,42,.6); }
-  .t-kicker { font: 700 clamp(13px, 2.4vw, 18px) var(--f-label); letter-spacing: 3px; color: var(--rot); margin: 18px 0 0; text-shadow: 2px 2px 0 var(--slab); }
-  .t-hero .hero-sub { max-width: 40ch; }
-  .soon { display: inline-flex; align-items: center; font: 11px/1.4 var(--f-pixel); color: var(--ink); background: var(--rot); padding: 12px 16px 16px;
-    box-shadow: inset 0 -5px 0 #4f8a28, 0 0 0 2px var(--slab); }
-  .feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; padding-bottom: 60px; }
-  .feat { background: var(--panel); border: 3px solid var(--slab); box-shadow: inset 0 -4px 0 var(--slab); padding: 16px 16px 18px; min-width: 0; }
-  .feat h3 { margin: 0 0 8px; font: 11px/1.5 var(--f-pixel); color: var(--gold); overflow-wrap: anywhere; }
-  .feat p { margin: 0; color: var(--muted); font-size: 15px; }
-  .t-zones { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; padding-bottom: 60px; counter-reset: z; }
-  .t-zones li { list-style: none; background: var(--panel); border: 3px solid var(--slab); padding: 12px 12px 14px; min-width: 0; }
-  .t-zones li::before { counter-increment: z; content: counter(z); display: block; font: 20px var(--f-pixel); color: var(--amber); margin-bottom: 8px; }
-  .t-zones li:last-child { border-color: var(--blood); } .t-zones li:last-child::before { color: var(--blood); }
-  .t-zones span { font: 700 13px/1.3 var(--f-label); letter-spacing: 1px; overflow-wrap: anywhere; }
-  .t-zones { padding-left: 0; margin: 0; }
-  .phone.wide { width: min(78vw, 460px); }
-  .t-logo { font-size: clamp(22px, 6.4vw, 64px); overflow-wrap: anywhere; }
-</style>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/supermarket/img/icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/supermarket/img/icon.png">
+<link rel="preload" href="/fonts/turretpi-start.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=40a5b853">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["VideoGame", "MobileApplication"], "@id": "https://beatpi.app/supermarket/#app", "name": "Supermarket Crowd Tycoon", "alternateName": "Supermarket Crowd Tycoon", "url": "https://beatpi.app/supermarket/", "description": "Diseña tu supermercado, observa a cientos de clientes y convierte cada pasillo en ventas. Tycoon para Android con mapas de calor y campaña sin conexión.", "image": "https://beatpi.app/img/og/supermarket.jpg", "operatingSystem": "Android", "inLanguage": ["es", "en"], "applicationCategory": "GameApplication", "author": {"@id": "https://beatpi.app/#studio"}, "publisher": {"@id": "https://beatpi.app/#studio"}, "screenshot": ["https://beatpi.app/supermarket/img/shots/es/1.webp", "https://beatpi.app/supermarket/img/shots/es/2.webp", "https://beatpi.app/supermarket/img/shots/es/3.webp", "https://beatpi.app/supermarket/img/shots/es/4.webp"], "genre": ["Simulation", "Tycoon"], "gamePlatform": "Android", "playMode": "SinglePlayer"}, {"@type": "Organization", "@id": "https://beatpi.app/#studio", "name": "BeatPi", "url": "https://beatpi.app/", "email": "beatpi.app@gmail.com", "logo": {"@type": "ImageObject", "url": "https://beatpi.app/img/studio-512.png", "width": 512, "height": 512}, "sameAs": ["https://play.google.com/store/apps/developer?id=beatPi"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BeatPi", "item": "https://beatpi.app/"}, {"@type": "ListItem", "position": 2, "name": "Supermarket Crowd Tycoon", "item": "https://beatpi.app/supermarket/"}]}]}</script>
 </head>
-<body>
-<header class="top"><div class="wrap top-in">
-  <a class="home-ico" href="../" title="BeatPi" aria-label="BeatPi: inicio"><img src="../img/logo.svg" alt="" width="28" height="28"></a>
-  <a class="brand" href="#"><img src="img/icon.png" alt="" width="28" height="28"><span>SUPERMARKET CROWD TYCOON</span></a>
-  <nav class="nav">
-    <a href="#juego" data-i="nav_game">EL JUEGO</a>
-    <a href="../" data-i="nav_studio">ESTUDIO</a>
-  </nav>
-  <div class="langs" role="group" aria-label="Idioma">
-    <button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="de">DE</button>
-  </div>
-</div></header>
-<main>
-<section class="t-hero">
-  <div class="wrap">
-    <h1 class="t-logo">SUPERMARKET CROWD TYCOON</h1>
-    <p class="t-kicker" data-i="kicker">SIMULADOR DE SÚPER</p>
-    <p class="hero-sub" data-i="tagline">Diseña tu súper, observa a la multitud y convierte cada pasillo en ventas.</p>
-    <div class="ctas">
-      <span class="soon" data-i="soon">PRÓXIMAMENTE EN GOOGLE PLAY</span>
-      <a class="btn ghost" href="#juego" data-i="see">VER EL JUEGO</a>
-    </div>
-  </div>
-</section>
-<div class="stats">
-  <div><b>300</b><span data-i="s0">CLIENTES A LA VEZ</span></div>
-  <div><b>14</b><span data-i="s1">TIPOS DE PRODUCTO</span></div>
-  <div><b>7</b><span data-i="s2">DÍAS POR ESCENARIO</span></div>
-</div>
-
-<section class="wrap shots" aria-label="Capturas">
-  <div class="rail">
-    <figure class="phone wide" style="--r:-3deg"><img src="img/01.jpg" alt="Supermarket Crowd Tycoon: captura del juego 1" width="960" height="540" loading="lazy"></figure>
-    <figure class="phone wide" style="--r:2deg"><img src="img/02.jpg" alt="Supermarket Crowd Tycoon: captura del juego 2" width="960" height="540" loading="lazy"></figure>
-    <figure class="phone wide" style="--r:-1deg"><img src="img/03.jpg" alt="Supermarket Crowd Tycoon: captura del juego 3" width="960" height="540" loading="lazy"></figure>
-    <figure class="phone wide" style="--r:3deg"><img src="img/04.jpg" alt="Supermarket Crowd Tycoon: captura del juego 4" width="960" height="540" loading="lazy"></figure>
-    <figure class="phone wide" style="--r:-2deg"><img src="img/05.jpg" alt="Supermarket Crowd Tycoon: captura del juego 5" width="960" height="540" loading="lazy"></figure>
-  </div>
-</section>
-
-<section class="wrap" id="juego">
-  <p class="eyebrow center" data-i="game_eyebrow">¿POR QUÉ LA LECHE ESTÁ AL FONDO?</p>
-  <h2 class="big center" data-i="game_title">DISEÑA, ABRE Y APRENDE</h2>
-  <div class="feats">
-    <div class="feat"><h3 data-i="f0_t">PLANIFICA EL LOCAL</h3><p data-i="f0">Estanterías, neveras, cajas, islas de impulso, carteles y puestos de catas. Las estanterías altas tapan la vista y el calor de las neveras marchita la fruta.</p></div>
-    <div class="feat"><h3 data-i="f1_t">UNA MULTITUD CON PERSONALIDAD</h3><p data-i="f1">Gente con prisa que odia las colas, exploradores que compran por impulso y familias que llenan el carro y los pasillos. Toca a cualquiera para saber qué piensa.</p></div>
-    <div class="feat"><h3 data-i="f2_t">MAPAS DE CALOR</h3><p data-i="f2">Tráfico, permanencia y frustración, pasillo a pasillo. Descubre dónde se atasca la gente y dónde se para a mirar.</p></div>
-    <div class="feat"><h3 data-i="f3_t">INFORME DE CADA DÍA</h3><p data-i="f3">Conversión, ticket medio, abandono de carrito y los consejos de tu encargado para el día siguiente.</p></div>
-    <div class="feat"><h3 data-i="f4_t">DEL LUNES AL SÁBADO</h3><p data-i="f4">Una semana por escenario: del lunes tranquilo al sábado de locura, locales en L, columnas, horas punta, turistas y un kiosco de aeropuerto.</p></div>
-    <div class="feat"><h3 data-i="f5_t">SIN CONEXIÓN Y SIN PRISAS</h3><p data-i="f5">Campaña con objetivos de 3 estrellas, mejoras permanentes, logros y música chill que se adapta a tu tienda. Sin anuncios obligatorios para avanzar.</p></div>
-  </div>
-</section>
-
-<section class="wrap final">
-  <h2 class="big center" data-i="final">¿LLEGARÁS A LAS 3 ESTRELLAS EL SÁBADO?</h2>
-  <p class="center"><span class="soon" data-i="soon">PRÓXIMAMENTE EN GOOGLE PLAY</span></p>
-</section>
-
-<section class="wrap studio">
-  <a class="cart" href="../">
-    <div class="ridge"></div>
-    <span class="studio-word">BEATPI</span>
-    <span data-i="studio">Un juego de BeatPi, estudio de juegos para móvil. Ver el estudio →</span>
-  </a>
-</section>
+<body class="page w-supermarket">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top"><a class="brand" href="/" aria-label="BeatPi: Inicio"><img src="/img/logo.svg" alt="" width="30" height="30"><span>BEATPI</span></a>
+<nav class="nav" aria-label="Juegos"><a href="/knifepi/">KnifePi</a><a href="/turretpi/">TurretPi</a><a href="/supermarket/">Supermarket</a><a href="/endlessdrill/">Endless Drill</a><a href="/beatpi/">beatPi</a></nav>
+<nav class="langs" aria-label="Idioma"><a href="/supermarket/" hreflang="es" lang="es" aria-current=true>ES</a><a href="/en/supermarket/" hreflang="en" lang="en">EN</a><a href="/de/supermarket/" hreflang="de" lang="de">DE</a></nav></header>
+<main id="main">
+<section class="hero side"><div class="wrap"><div class="hero-t"><h1><span class="logo-t">SUPERMARKET<br>CROWD TYCOON</span><span class=h1-sub>Simulador de supermercado</span></h1><p class="lead">Diseña tu súper, observa a la multitud y convierte cada pasillo en ventas.</p><div class="ctas"><span class="btn soon">Próximamente en Google Play</span></div></div><div class="hero-shot"><img src="/supermarket/img/shots/es/1.webp" alt="Cientos de clientes recorren los pasillos del supermercado" width="1200" height="675"></div></div></section><dl class="stats"><div><dt>clientes a la vez</dt><dd>300</dd></div><div><dt>tipos de producto</dt><dd>14</dd></div><div><dt>días por escenario</dt><dd>7</dd></div></dl>
+<section class="rail" aria-label="Capturas" tabindex="0"><figure><img src="/supermarket/img/shots/es/1.webp" alt="Cientos de clientes recorren los pasillos del supermercado" width="1200" height="675"></figure><figure><img src="/supermarket/img/shots/es/2.webp" alt="Mapa de calor del tráfico en la tienda" width="1200" height="675"></figure><figure><img src="/supermarket/img/shots/es/3.webp" alt="Informe del día con ventas y consejos" width="1200" height="675"></figure><figure><img src="/supermarket/img/shots/es/4.webp" alt="Plano de la tienda con estanterías y neveras por colocar" width="1200" height="675"></figure><figure><img src="/supermarket/img/shots/es/5.webp" alt="Mapa de la campaña con sus escenarios" width="1200" height="675" loading="lazy" decoding="async"></figure></section><section class="band"><div class="wrap"><h2>Diseña, abre y aprende</h2><div class="feats"><div><h3>Planifica el local</h3><p>Estanterías, neveras, cajas, islas de impulso, carteles y puestos de catas. Las estanterías altas tapan la vista y el calor de las neveras marchita la fruta.</p></div><div><h3>Una multitud con carácter</h3><p>Gente con prisa, familias, mayores, influencers y algún ladrón. Toca a cualquiera para saber qué busca y qué piensa.</p></div><div><h3>Mapas de calor</h3><p>Tráfico, permanencia y frustración, pasillo a pasillo. Descubre dónde se atasca la gente y dónde se para a mirar.</p></div><div><h3>El informe del día</h3><p>Conversión, ticket medio, carritos abandonados y los consejos de tu encargado para mañana.</p></div><div><h3>De lunes a domingo</h3><p>Cada escenario dura una semana: del lunes tranquilo al sábado de locura, en locales en L, con columnas, turistas y horas punta.</p></div><div><h3>Cajeros, cámaras y vigilantes</h3><p>Contrata personal que gana experiencia, ajusta los precios y prepárate para los eventos de temporada y el reto diario.</p></div></div></div></section><section class="band alt"><div class="wrap split"><h2>Preguntas frecuentes</h2><div class="faq"><details open><summary><h3>¿Cuándo sale Supermarket Crowd Tycoon?</h3></summary><p>Todavía no tiene fecha. Saldrá en Google Play para Android y lo anunciaremos en esta página.</p></details><details><summary><h3>¿Hace falta conexión?</h3></summary><p>No para jugar. Los anuncios y las compras sí la necesitan.</p></details><details><summary><h3>¿En qué idiomas está?</h3></summary><p>En español y en inglés.</p></details></div></div></section>
+<section class="band end"><div class="wrap"><p class="big-tag">Diseña tu súper, observa a la multitud y convierte cada pasillo en ventas.</p><div class="ctas mid"><span class="btn soon">Próximamente en Google Play</span></div>
+<h2 class="others">Más de BeatPi</h2><div class="more"><a href="/knifepi/"><img src="/knifepi/img/icon.webp" alt="" width="96" height="96" loading="lazy"><b>KnifePi</b><span>Roguelike de acción zombi</span></a><a href="/turretpi/"><img src="/turretpi/img/icon.webp" alt="" width="96" height="96" loading="lazy"><b>TurretPi</b><span>Tower defense de zombis</span></a><a href="/endlessdrill/"><img src="/endlessdrill/img/icon.webp" alt="" width="96" height="96" loading="lazy"><b>Endless Drill</b><span>Minería y exploración</span></a><a href="/beatpi/"><img src="/beatpi/img/icon.webp" alt="" width="96" height="96" loading="lazy"><b>beatPi</b><span>Caja de ritmos y loops</span></a></div></div></section>
 </main>
-
-<footer class="foot"><div class="wrap foot-in">
-  <span>© 2026 BeatPi</span>
-  <a href="privacy/" data-i="privacy">Política de privacidad</a>
-  <a href="terms/" data-i="terms">Términos de servicio</a>
-  <span><span data-i="contact">Contacto</span>: beatpi.app@gmail.com</span>
-</div></footer>
-
-<script>
-(() => {
-  const T = {
-    kicker: ["SIMULADOR DE SÚPER", "SUPERMARKET SIMULATOR", "SUPERMARKT-SIMULATOR"],
-    tagline: ["Diseña tu súper, observa a la multitud y convierte cada pasillo en ventas.", "Design your store, watch the crowd and turn every aisle into sales.", "Gestalte deinen Supermarkt, beobachte die Menge und mach aus jedem Gang Umsatz."],
-    s0: ["CLIENTES A LA VEZ", "SHOPPERS AT ONCE", "KUNDEN GLEICHZEITIG"],
-    s1: ["TIPOS DE PRODUCTO", "PRODUCT TYPES", "PRODUKTARTEN"],
-    s2: ["DÍAS POR ESCENARIO", "DAYS PER SCENARIO", "TAGE PRO SZENARIO"],
-    game_eyebrow: ["¿POR QUÉ LA LECHE ESTÁ AL FONDO?", "WHY IS THE MILK AT THE BACK?", "WARUM STEHT DIE MILCH GANZ HINTEN?"],
-    game_title: ["DISEÑA, ABRE Y APRENDE", "DESIGN, OPEN AND LEARN", "PLANEN, ÖFFNEN, LERNEN"],
-    f0_t: ["PLANIFICA EL LOCAL", "PLAN THE FLOOR", "PLANE DEN LADEN"],
-    f0: ["Estanterías, neveras, cajas, islas de impulso, carteles y puestos de catas. Las estanterías altas tapan la vista y el calor de las neveras marchita la fruta.", "Shelves, fridges, checkouts, impulse islands, signs and tasting stands. Tall shelves block the view and fridge heat wilts the fruit.", "Regale, Kühlschränke, Kassen, Impulsinseln, Schilder und Probierstände. Hohe Regale versperren die Sicht und Kühlschrankwärme lässt Obst welken."],
-    f1_t: ["UNA MULTITUD CON PERSONALIDAD", "A CROWD WITH PERSONALITY", "EINE MENGE MIT CHARAKTER"],
-    f1: ["Gente con prisa que odia las colas, exploradores que compran por impulso y familias que llenan el carro y los pasillos. Toca a cualquiera para saber qué piensa.", "Rushed shoppers who hate queues, explorers who buy on impulse and families who fill the cart and the aisles. Tap anyone to see what they think.", "Eilige Kunden, die Schlangen hassen, Entdecker, die spontan kaufen, und Familien, die Wagen und Gänge füllen. Tippe jemanden an und sieh, was er denkt."],
-    f2_t: ["MAPAS DE CALOR", "HEATMAPS", "HEATMAPS"],
-    f2: ["Tráfico, permanencia y frustración, pasillo a pasillo. Descubre dónde se atasca la gente y dónde se para a mirar.", "Traffic, dwell time and frustration, aisle by aisle. Find where people get stuck and where they stop to browse.", "Verkehr, Verweildauer und Frust, Gang für Gang. Finde heraus, wo es staut und wo die Leute stehen bleiben."],
-    f3_t: ["INFORME DE CADA DÍA", "A REPORT EVERY DAY", "TÄGLICHER BERICHT"],
-    f3: ["Conversión, ticket medio, abandono de carrito y los consejos de tu encargado para el día siguiente.", "Conversion, average basket, cart abandonment and your manager's tips for the next day.", "Konversion, Durchschnittsbon, Kaufabbrüche und die Tipps deines Filialleiters für den nächsten Tag."],
-    f4_t: ["DEL LUNES AL SÁBADO", "FROM MONDAY TO SATURDAY", "VON MONTAG BIS SAMSTAG"],
-    f4: ["Una semana por escenario: del lunes tranquilo al sábado de locura, locales en L, columnas, horas punta, turistas y un kiosco de aeropuerto.", "One week per scenario: from a quiet Monday to a crazy Saturday, L-shaped stores, pillars, rush hours, tourists and an airport kiosk.", "Eine Woche pro Szenario: vom ruhigen Montag bis zum verrückten Samstag, L-förmige Läden, Säulen, Stoßzeiten, Touristen und ein Flughafenkiosk."],
-    f5_t: ["SIN CONEXIÓN Y SIN PRISAS", "OFFLINE, AT YOUR PACE", "OFFLINE, IN DEINEM TEMPO"],
-    f5: ["Campaña con objetivos de 3 estrellas, mejoras permanentes, logros y música chill que se adapta a tu tienda. Sin anuncios obligatorios para avanzar.", "A campaign with 3-star goals, permanent upgrades, achievements and chill music that follows your store. No forced ads to progress.", "Kampagne mit 3-Sterne-Zielen, dauerhaften Upgrades, Erfolgen und Chill-Musik, die zu deinem Laden passt. Keine Pflichtwerbung zum Weiterkommen."],
-    final: ["¿LLEGARÁS A LAS 3 ESTRELLAS EL SÁBADO?", "CAN YOU GET 3 STARS ON SATURDAY?", "SCHAFFST DU AM SAMSTAG 3 STERNE?"],
-    nav_game: ["EL JUEGO", "THE GAME", "DAS SPIEL"],
-    nav_studio: ["ESTUDIO", "STUDIO", "STUDIO"],
-    soon: ["PRÓXIMAMENTE EN GOOGLE PLAY", "COMING SOON TO GOOGLE PLAY", "BALD BEI GOOGLE PLAY"],
-    see: ["VER EL JUEGO", "SEE THE GAME", "ZUM SPIEL"],
-    studio: ["Un juego de BeatPi, estudio de juegos para móvil. Ver el estudio →", "A BeatPi game, a mobile game studio. See the studio →", "Ein Spiel von BeatPi, Studio für Handyspiele. Zum Studio →"],
-    terms: ['Términos de servicio', 'Terms of service', 'Nutzungsbedingungen'],
-    privacy: ["Política de privacidad", "Privacy policy", "Datenschutzerklärung"],
-    contact: ["Contacto", "Contact", "Kontakt"],
-  };
-  const LANGS = ['es', 'en', 'de'];
-  let lang = '';
-  try { lang = localStorage.getItem('lang') || ''; } catch (e) { lang = ''; }
-  if (!LANGS.includes(lang)) { const n = (navigator.language || 'es').slice(0, 2); lang = LANGS.includes(n) ? n : 'en'; }
-  const apply = () => {
-    document.documentElement.lang = lang;
-    for (const el of document.querySelectorAll('[data-i]')) el.textContent = T[el.dataset.i][LANGS.indexOf(lang)];
-    for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
-  };
-  for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) {} apply(); });
-  apply();
-})();
-</script>
+<footer class="foot"><div class="wrap foot-grid">
+<div><a class="brand" href="/"><img src="/img/logo.svg" alt="" width="30" height="30" loading="lazy"><span>BEATPI</span></a><p>Estudio independiente de juegos y apps para Android.</p><p><a href="mailto:beatpi.app@gmail.com">beatpi.app@gmail.com</a></p></div>
+<div><h2>Juegos</h2><ul><li><a href="/knifepi/">KnifePi</a></li><li><a href="/turretpi/">TurretPi</a></li><li><a href="/supermarket/">Supermarket Crowd Tycoon</a></li><li><a href="/endlessdrill/">Endless Drill</a></li><li><a href="/beatpi/">beatPi</a></li></ul></div>
+<div><h2>Privacidad</h2><ul><li><a href="/knifepi/privacy/">KnifePi</a></li><li><a href="/turretpi/privacy/">TurretPi</a></li><li><a href="/supermarket/privacy/">Supermarket Crowd Tycoon</a></li><li><a href="/endlessdrill/privacy/">Endless Drill</a></li><li><a href="/beatpi/privacy/">beatPi</a></li></ul></div>
+<div><h2>Términos</h2><ul><li><a href="/knifepi/terms/">KnifePi</a></li><li><a href="/turretpi/terms/">TurretPi</a></li><li><a href="/supermarket/terms/">Supermarket Crowd Tycoon</a></li><li><a href="/endlessdrill/terms/">Endless Drill</a></li><li><a href="/beatpi/terms/">beatPi</a></li></ul></div>
+</div><p class="wrap legal">© 2026 BeatPi. Google Play es una marca de Google LLC.</p></footer>
+<script src="/js/site.js?v=3d0537bf" defer></script>
 </body>
 </html>

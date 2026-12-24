@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /estudio/
 
 Sitemap: https://beatpi.app/sitemap.xml

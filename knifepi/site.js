@@ -1,175 +1,25 @@
-// beatpi.app · the KnifePi page: three languages, a room of the game in the
-// hero (knives that spin, a pistol that aims itself) and the game's own
-// weapons, zones, bosses and characters from data.js (tools/make_web.py).
+// La página de KnifePi: la cabecera es una sala del juego (cuchillos que giran y una
+// pistola que apunta sola) y los dibujos de armas, jefes y personajes salen de sprites.js.
 (() => {
-const KP = window.KP;
-const S = KP.sprites;
+const S = window.KP.sprites;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sheet = new Image();
-sheet.src = 'img/sprites.png';
 
-// ------------------------------------------------------------------ words
-const T = {
-  nav_story: ['HISTORIA', 'STORY', 'GESCHICHTE'], nav_zones: ['ZONAS', 'ZONES', 'ZONEN'], nav_bosses: ['JEFES', 'BOSSES', 'BOSSE'],
-  nav_weapons: ['ARMAS', 'WEAPONS', 'WAFFEN'], nav_heroes: ['PERSONAJES', 'CHARACTERS', 'FIGUREN'],
-  hint: ['TOCA O MUEVE EL RATÓN', 'TAP OR MOVE YOUR MOUSE', 'TIPPEN ODER MAUS BEWEGEN'],
-  tagline: ['Cuchillos que giran, armas que se desmontan y una horda que no se acaba.',
-    'Spinning knives, guns you take apart and a horde that never ends.',
-    'Kreisende Messer, Waffen zum Zerlegen und eine Horde ohne Ende.'],
-  play: ['▶ GOOGLE PLAY', '▶ GOOGLE PLAY', '▶ GOOGLE PLAY'],
-  see_story: ['VER LA HISTORIA', 'SEE THE STORY', 'ZUR GESCHICHTE'],
-  act: ['ACTO I · LA RADIO', 'ACT I · THE RADIO', 'AKT I · DAS FUNKGERÄT'],
-  zones_title: ['10 ZONAS HASTA<br>LA BASE MILITAR', '10 ZONES TO<br>THE MILITARY BASE', '10 ZONEN BIS<br>ZUR MILITÄRBASIS'],
-  bosses_eyebrow: ['LOS QUE TE ESPERAN', 'WAITING FOR YOU', 'SIE WARTEN AUF DICH'],
-  bosses_title: ['%d JEFES', '%d BOSSES', '%d BOSSE'],
-  weapons_eyebrow: ['CUERPO A CUERPO Y A DISTANCIA', 'CLOSE UP AND FROM AFAR', 'NAHKAMPF UND FERNKAMPF'],
-  weapons_title: ['%d ARMAS', '%d WEAPONS', '%d WAFFEN'],
-  melee: ['ARMAS BLANCAS: GIRAN A TU ALREDEDOR', 'BLADES: THEY SPIN AROUND YOU', 'KLINGEN: SIE KREISEN UM DICH'],
-  guns: ['ARMAS DE FUEGO: APUNTAN SOLAS', 'GUNS: THEY AIM BY THEMSELVES', 'SCHUSSWAFFEN: SIE ZIELEN SELBST'],
-  heroes_eyebrow: ['CADA UNO CON SU TALLER', 'EACH WITH THEIR OWN WORKSHOP', 'JEDE FIGUR MIT EIGENER WERKSTATT'],
-  heroes_title: ['%d PERSONAJES', '%d CHARACTERS', '%d FIGUREN'],
-  final: ['¿AGUANTARÁS HASTA LA BASE?', 'WILL YOU MAKE IT TO THE BASE?', 'SCHAFFST DU ES BIS ZUR BASIS?'],
-  studio: ['Un juego de BeatPi, estudio de juegos para móvil. Ver el estudio →', 'A game by BeatPi, a mobile games studio. See the studio →',
-    'Ein Spiel von BeatPi, einem Studio für Handyspiele. Zum Studio →'],
-  scene1: ['SOBREVIVE A LA HORDA ZOMBI', 'SURVIVE THE ZOMBIE HORDE', 'ÜBERLEBE DIE ZOMBIEHORDE'],
-  scene2: ['CUCHILLOS, ARMAS Y AGALLAS', 'BLADES, GUNS & GRIT', 'KLINGEN, WAFFEN & MUT'],
-  terms: ['Términos de servicio', 'Terms of service', 'Nutzungsbedingungen'],
-  privacy: ['Política de privacidad', 'Privacy policy', 'Datenschutzerklärung'],
-  contact: ['Contacto', 'Contact', 'Kontakt'],
-  stat_weapons: ['ARMAS', 'WEAPONS', 'WAFFEN'], stat_zones: ['ZONAS', 'ZONES', 'ZONEN'], stat_bosses: ['JEFES', 'BOSSES', 'BOSSE'], stat_heroes: ['PERSONAJES', 'CHARACTERS', 'FIGUREN'],
-};
-const LANGS = ['es', 'en', 'de'];
-let lang = 'es';
-try { lang = localStorage.getItem('lang') || ''; } catch (e) { lang = ''; }
-if (!LANGS.includes(lang)) { const n = (navigator.language || 'es').slice(0, 2); lang = LANGS.includes(n) ? n : 'en'; }
-const t = (k) => T[k][LANGS.indexOf(lang)];
-const n3 = (o) => o[lang] || o.es;
-
-function applyLang() {
-  document.documentElement.lang = lang;
-  for (const el of document.querySelectorAll('[data-i]')) {
-    const v = t(el.dataset.i);
-    if (v.includes('<br>')) el.innerHTML = v; else el.textContent = v;
+// cada <canvas data-s="sprite"> con su dibujo, a escala entera y con los pies abajo
+function paint(c) {
+  const g = c.getContext('2d'), w = c.width, h = c.height; g.imageSmoothingEnabled = false;
+  const draw = (n) => { const r = S[n]; if (!r) return; const k = Math.max(1, Math.floor(Math.min(w / r[2], h / r[3])));
+    g.clearRect(0, 0, w, h); g.drawImage(sheet, r[0], r[1], r[2], r[3], Math.round((w - r[2] * k) / 2), h - r[3] * k, r[2] * k, r[3] * k); };
+  draw(c.dataset.s);
+  if (c.dataset.s2 && !reduce) { let f = 0; setInterval(() => { f ^= 1; draw(f ? c.dataset.s2 : c.dataset.s); }, 420 + Math.random() * 120); }
+}
+// el suelo de cada zona, muy oscuro, detrás de su nombre
+function floors() {
+  for (const li of document.querySelectorAll('[data-floor]')) {
+    const r = S[`floor_${li.dataset.floor}_0`]; if (!r) continue;
+    const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+    g.drawImage(sheet, r[0], r[1], 16, 16, 0, 0, 48, 48); li.style.backgroundImage = `linear-gradient(90deg, #2a2433 45%, rgba(42,36,51,.55)), url(${c.toDataURL()})`; li.style.backgroundBlendMode = 'normal';
   }
-  document.querySelector('[data-i="bosses_title"]').textContent = t('bosses_title').replace('%d', KP.bosses.length);
-  document.querySelector('[data-i="heroes_title"]').textContent = t('heroes_title').replace('%d', KP.heroes.length);
-  document.getElementById('weapons_title').textContent = t('weapons_title').replace('%d', KP.weapons.length + KP.guns.length);
-  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
-  stats(); zones(); captions(); heroes(); radio(); shots();
-}
-for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => {
-  lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) { /* (private window) */ }
-  applyLang();
-});
-
-// ------------------------------------------------------------------ helpers
-// one sprite into its own small canvas, scaled by whole pixels, feet at the bottom
-function spriteCanvas(name, w, h, frame2) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h; c.className = 'pix';
-  const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
-  const draw = (n) => {
-    const r = S[n]; if (!r) return;
-    const k = Math.max(1, Math.floor(Math.min(w / r[2], h / r[3])));
-    g.clearRect(0, 0, w, h);
-    g.drawImage(sheet, r[0], r[1], r[2], r[3], Math.round((w - r[2] * k) / 2), h - r[3] * k, r[2] * k, r[3] * k);
-  };
-  draw(name);
-  if (frame2 && S[frame2] && !reduce) { let f = 0; setInterval(() => { f ^= 1; draw(f ? frame2 : name); }, 420 + Math.random() * 120); }
-  return c;
-}
-
-// ------------------------------------------------------------------ sections
-function stats() {
-  const el = document.getElementById('stats');
-  el.innerHTML = '';
-  for (const [n, k] of [[KP.weapons.length + KP.guns.length, 'stat_weapons'], [KP.zones.length, 'stat_zones'], [KP.bosses.length, 'stat_bosses'], [KP.heroes.length, 'stat_heroes']]) {
-    const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = n;
-    const s = document.createElement('span'); s.textContent = t(k); d.append(b, s); el.append(d);
-  }
-}
-function rail() {
-  const el = document.getElementById('rail');
-  ['01_horda', '02_jefe', '03_drones', '04_sapos', '05_frenesi', '06_cartas', '08_cofre', '07_campamento'].forEach((p, i) => {
-    const f = document.createElement('figure'); f.className = 'phone'; f.style.setProperty('--r', ((i % 2 ? 3 : -3) + (i % 3) - 1) + 'deg');
-    const im = document.createElement('img'); im.dataset.shot = p; im.alt = 'KnifePi: captura del juego ' + (i + 1); im.loading = 'lazy'; im.width = 540; im.height = 1170;
-    f.append(im); el.append(f);
-  });
-  shots();
-}
-// the store pictures in the language chosen (their titles are in it): img/ (es), img/en/, img/de/
-function shots() {
-  for (const im of document.querySelectorAll('img[data-shot]')) im.src = `img/${lang === 'es' ? '' : lang + '/'}${im.dataset.shot}.jpg`;
-}
-const tiles = {};
-function tile(z) {
-  if (tiles[z]) return tiles[z];
-  const r = S[`floor_${z}_0`]; if (!r) return '';
-  const c = document.createElement('canvas'); c.width = 16; c.height = 16;
-  c.getContext('2d').drawImage(sheet, r[0], r[1], 16, 16, 0, 0, 16, 16);
-  return (tiles[z] = c.toDataURL());
-}
-function zones() {
-  const box = document.getElementById('zones'); box.innerHTML = '';
-  KP.zones.forEach((z, i) => {
-    const d = document.createElement('div'); d.className = 'zone pix' + (i === KP.zones.length - 1 ? ' end' : '');
-    d.style.backgroundImage = `url(${tile(z.floor)})`;
-    const n = document.createElement('span'); n.className = 'n'; n.textContent = String(i + 1).padStart(2, '0');
-    const w = document.createElement('div'); const h = document.createElement('h3'); h.textContent = n3(z.name);
-    const p = document.createElement('p'); p.textContent = n3(z.desc); w.append(h, p); d.append(n, w); box.append(d);
-  });
-}
-function bosses() {
-  const box = document.getElementById('bosses');
-  KP.bosses.forEach((b, i) => {
-    const f = document.createElement('figure'); f.className = 'boss'; f.style.setProperty('--d', (-i * .37) + 's');
-    const cap = document.createElement('figcaption'); cap.dataset.n = i;
-    f.append(spriteCanvas(b.sprite, 128, 160), cap); box.append(f);
-  });
-}
-function arms() {
-  for (const [id, list] of [['melee', KP.weapons], ['guns', KP.guns]]) {
-    const box = document.getElementById(id);
-    list.forEach((w, i) => {
-      const d = document.createElement('div'); d.className = 'arm';
-      const p = document.createElement('p'); p.dataset.list = id; p.dataset.n = i;
-      d.append(spriteCanvas(w.icon, 60, 60), p); box.append(d);
-    });
-  }
-}
-function captions() {
-  for (const p of document.querySelectorAll('.boss figcaption')) p.textContent = n3(KP.bosses[p.dataset.n].name);
-  for (const p of document.querySelectorAll('.arm p')) p.textContent = n3((p.dataset.list === 'melee' ? KP.weapons : KP.guns)[p.dataset.n].name);
-}
-function heroes() {
-  const box = document.getElementById('heroes'); box.innerHTML = '';
-  for (const h of KP.heroes) {
-    const d = document.createElement('div'); d.className = 'hero-c';
-    const w = document.createElement('div'); const n = document.createElement('h3'); n.textContent = n3(h.name).toUpperCase();
-    const p = document.createElement('p'); p.textContent = n3(h.desc); w.append(n, p);
-    d.append(spriteCanvas(`${h.sprite}_idle_r_0`, 64, 78, `${h.sprite}_idle_r_1`), w); box.append(d);
-  }
-}
-
-// ------------------------------------------------------------------ the radio
-let radioRun = 0;
-function radio() {
-  const el = document.getElementById('radio'); const run = ++radioRun;
-  const lines = KP.radio.map(n3);
-  if (reduce) { el.textContent = lines.join(' '); return; }
-  let li = 0, ci = 0;
-  const tick = () => {
-    if (run !== radioRun) return;
-    const done = lines.slice(0, li).join(' ') + (li ? ' ' : '');
-    el.textContent = done + lines[li].slice(0, ci);
-    const c = document.createElement('span'); c.className = 'cur'; el.append(c);
-    if (ci < lines[li].length) { ci++; setTimeout(tick, 40); }
-    else if (li < lines.length - 1) setTimeout(() => { li++; ci = 0; tick(); }, 700);
-    else setTimeout(() => { li = 0; ci = 0; tick(); }, 6000);
-  };
-  // it starts typing once the panel comes into view
-  const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); tick(); } });
-  io.observe(el);
-  el.textContent = lines[0];
 }
 
 // ------------------------------------------------------------------ the hero: a room of the game
@@ -261,7 +111,7 @@ function draw() {
     cx.fillStyle = '#fff6c0'; cx.fillRect(Math.round(b.x) - 1, Math.round(b.y) - 1, 2, 2);
   }
   for (const p of pops) {
-    cx.globalAlpha = Math.max(0, p.a); cx.font = '8px "Press Start 2P"';
+    cx.globalAlpha = Math.max(0, p.a); cx.font = '8px "TurretPi Start"';
     cx.fillStyle = '#0a0b0d'; cx.fillText('+1', p.x - 7, p.y + 1); cx.fillStyle = '#f2c43a'; cx.fillText('+1', p.x - 8, p.y);
     if (p.coin) { const r = S.ui_coin; cx.drawImage(sheet, r[0], r[1], r[2], r[3], p.x + 8, p.y - 8, r[2], r[3]); }
   }
@@ -304,7 +154,8 @@ function loop(now) {
 sheet.onload = () => {
   P.x = W / 2; P.y = narrow ? H * .24 : H * .45;
   for (let i = 0; i < 12; i++) newZombie();
-  rail(); bosses(); arms(); applyLang();
+  document.querySelectorAll('canvas[data-s]').forEach(paint); floors();
   requestAnimationFrame(loop);
 };
+sheet.src = '/knifepi/img/sprites.png';
 })();

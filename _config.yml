@@ -2,3 +2,8 @@
 # /.well-known/assetlinks.json to let beatPi open https://beatpi.app/beatpi/b/ links.
 include:
   - .well-known
+# El generador y la documentación no forman parte de la web.
+exclude:
+  - tools
+  - docs
+  - README.md

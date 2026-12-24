@@ -157,12 +157,12 @@
 
   function frame(t) {
     const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
-    if (!document.hidden && cv.getBoundingClientRect().bottom > 0) { step(dt); draw(); }
+    const b = cv.getBoundingClientRect(); if (!document.hidden && b.bottom > 0 && b.top < innerHeight) { step(dt); draw(); }
     requestAnimationFrame(frame);
   }
 
-  Promise.all([fetch('img/sim.json').then((r) => r.json()), new Promise((ok, ko) => { img.onload = ok; img.onerror = ko; img.src = 'img/sim.png'; })]).then(([j]) => {
-    S = j; layout(); addEventListener('resize', layout);
+  Promise.all([fetch('/turretpi/img/sim.json').then((r) => r.json()), new Promise((ok, ko) => { img.onload = ok; img.onerror = ko; img.src = '/turretpi/img/sim.png'; })]).then(([j]) => {
+    S = j; layout(); addEventListener('resize', () => { layout(); draw(); });
     for (let i = 0; i < 160; i++) step(1 / 30);       // start mid-battle
     draw(); cv.classList.add('on');
     if (!reduce) requestAnimationFrame((t) => { last = t; frame(t); });

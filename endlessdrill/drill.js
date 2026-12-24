@@ -1,7 +1,7 @@
 // Cabecera de Endless Drill: el taladro baja por un mundo de píxeles sin fin.
 // Solo se guardan las filas visibles (más un margen): las que salen por arriba se descartan.
 (() => {
-  const cv = document.getElementById('sim');
+  const cv = document.getElementById('drill');
   if (!cv || !cv.getContext) return;
   const ctx = cv.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -150,7 +150,7 @@
     for (let ry = 0; ry < VIEW + 1; ry++) {
       const r = rowAt(iy + ry);
       for (let x = 0; x < COLS; x++) {
-        const c = r ? colorOf(r, x, t) : CAVE, o = (ry * COLS + x) * 4;
+        const c = r ? colorOf(r, x, t) : iy + ry < 13 ? SKY : CAVE, o = (ry * COLS + x) * 4;
         d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
       }
     }
@@ -196,11 +196,12 @@
     ctx.restore();
 
     // regla de profundidad al costado, como en el juego (1 km = 600 filas)
+    if (document.querySelector('.depth')?.offsetWidth) return;   // en la portada ya la lleva el lateral
     const KM = 600, fs = Math.max(9, Math.round(CELL * 2.2));
     const rx = W - Math.max(8, CELL * 2);
     ctx.fillStyle = 'rgba(14,16,19,.45)';
     ctx.fillRect(rx - fs * 4.6, 0, W - rx + fs * 4.6, H);
-    ctx.font = `${fs}px "Press Start 2P", monospace`;
+    ctx.font = `${fs}px "TurretPi Start", monospace`;
     ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     const step = KM / 100;                                   // una marca cada 0,01 km
     const first = Math.ceil((camY - 13) / step);
