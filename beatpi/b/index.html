@@ -126,20 +126,20 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function draw(beat, phases, flashes, now, pulse) {
   const n = beat.rings.length, c = S / 2, core = S * CORE;
   const pr = Math.min(Math.max(S * 0.017, dp(5)), dp(10)), notePr = Math.max(pr, dp(7));
-  const outer = ringRadius(n - 1, n) * S, theta = phases[0] * TAU - Math.PI / 2;
+  const outer = ringRadius(n - 1, n) * S, theta = phases[n - 1] * TAU - Math.PI / 2;
+  // The bar goes round the outer ring, which stays still; the others turn to meet it on time.
+  const turns = phases.map(p => phases[n - 1] - p);
   const flash = id => flashes.has(id) ? Math.exp(-(now - flashes.get(id)) / 0.2) : 0;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, S, S);
   ctx.setTransform(0.94, 0, 0, 0.94, S * 0.03, S * 0.03); // room for the glow of the outer points
 
-  if (!beat.poly) {
-    const g = ctx.createConicGradient(theta - 0.6, c, c);
-    g.addColorStop(0, "rgba(255,255,255,0)");
-    g.addColorStop(0.6 / TAU, "rgba(255,255,255,0.10)");
-    g.addColorStop(0.6 / TAU + 1e-4, "rgba(255,255,255,0)");
-    ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, outer + dp(6), theta - 0.6, theta); ctx.closePath();
-    ctx.fillStyle = g; ctx.fill();
-  }
+  const g = ctx.createConicGradient(theta - 0.6, c, c);
+  g.addColorStop(0, "rgba(255,255,255,0)");
+  g.addColorStop(0.6 / TAU, "rgba(255,255,255,0.10)");
+  g.addColorStop(0.6 / TAU + 1e-4, "rgba(255,255,255,0)");
+  ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, outer + dp(6), theta - 0.6, theta); ctx.closePath();
+  ctx.fillStyle = g; ctx.fill();
 
   for (let i = 0; i < n; i++) {
     const r = ringRadius(i, n) * S;
@@ -149,9 +149,10 @@ function draw(beat, phases, flashes, now, pulse) {
     const perBeat = steps ? steps / beat.beats[i] : 1;
     for (let j = 0; j < ticks; j++) {
       const onBeat = j % perBeat === 0;
-      const p = polar(r, j / ticks);
-      circle(p[0], p[1], onBeat ? dp(2) : dp(1.2));
-      ctx.fillStyle = onBeat ? "rgba(210,216,234,0.6)" : "rgba(170,178,200,0.3)"; ctx.fill();
+      const first = beat.poly && j === 0; // a turning ring's first beat is marked
+      const p = polar(r, j / ticks + turns[i]);
+      circle(p[0], p[1], first ? dp(3) : onBeat ? dp(2) : dp(1.2));
+      ctx.fillStyle = first ? "#F2A65E" : onBeat ? "rgba(210,216,234,0.6)" : "rgba(170,178,200,0.3)"; ctx.fill();
     }
   }
   beat.rings.forEach((ring, i) => {
@@ -161,7 +162,7 @@ function draw(beat, phases, flashes, now, pulse) {
       if (hits.length < 2) continue;
       let fl = 0;
       ctx.beginPath();
-      hits.forEach((h, k) => { fl = Math.max(fl, flash(h.id)); const p = polar(r, h.f); k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
+      hits.forEach((h, k) => { fl = Math.max(fl, flash(h.id)); const p = polar(r, h.f + turns[i]); k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
       if (hits.length > 2) ctx.closePath();
       ctx.strokeStyle = alpha(SLOTS[slot], 0.5 + 0.45 * fl); ctx.lineWidth = (1.4 + 1.4 * fl) * D; ctx.lineJoin = "round"; ctx.stroke();
     }
@@ -171,15 +172,8 @@ function draw(beat, phases, flashes, now, pulse) {
   ctx.lineCap = "round"; ctx.lineJoin = "round";
   for (const [col, w] of [["rgba(255,255,255,0.12)", barW * 4], ["#F5F7FC", barW]]) {
     ctx.beginPath();
-    if (!beat.poly) {
-      ctx.moveTo(c + dir[0] * core * 1.1, c + dir[1] * core * 1.1);
-      ctx.lineTo(c + dir[0] * (outer + dp(10)), c + dir[1] * (outer + dp(10)));
-    } else {
-      // Polyrhythm: the bar bends through each ring's head, and is straight when they line up.
-      const p0 = polar(core * 1.1, phases[0]); ctx.moveTo(p0[0], p0[1]);
-      for (let i = 0; i < n; i++) { const p = polar(ringRadius(i, n) * S, phases[i]); ctx.lineTo(p[0], p[1]); }
-      const tip = polar(outer + dp(10), phases[n - 1]); ctx.lineTo(tip[0], tip[1]);
-    }
+    ctx.moveTo(c + dir[0] * core * 1.1, c + dir[1] * core * 1.1);
+    ctx.lineTo(c + dir[0] * (outer + dp(10)), c + dir[1] * (outer + dp(10)));
     ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke();
   }
 
@@ -187,7 +181,7 @@ function draw(beat, phases, flashes, now, pulse) {
   beat.rings.forEach((ring, i) => {
     const r = ringRadius(i, n) * S;
     for (const h of ring) {
-      const fl = flash(h.id), p = polar(r, h.f), hasNote = noteSlots.includes(h.slot);
+      const fl = flash(h.id), p = polar(r, h.f + turns[i]), hasNote = noteSlots.includes(h.slot);
       const rad = (hasNote ? notePr : pr) * (1 + 0.5 * fl), halo = rad * (2.4 + 2.6 * fl);
       const rg = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], halo);
       rg.addColorStop(0, alpha(SLOTS[h.slot], 0.4 + 0.5 * fl)); rg.addColorStop(1, alpha(SLOTS[h.slot], 0));
@@ -216,7 +210,7 @@ function animate(beat) {
   let last = null, pulse = 0, lastT = start;
   const frame = ms => {
     const t = ms / 1000, master = ((t - start) / period) % beat.cycle;
-    // Each ring's own position: it turns 4 / beats times per 4-beat bar.
+    // Where the bar is on each ring: it goes round 4 / beats times per 4-beat bar.
     const phases = beat.beats.map(b => (master * 4 / b) % 1);
     if (last) beat.rings.forEach((ring, i) => {
       const a = last[i], b = phases[i];

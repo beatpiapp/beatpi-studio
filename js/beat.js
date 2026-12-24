@@ -14,6 +14,8 @@
   ];
   let bpm, grid, rings, beats, slot = 0, ac = null, bus = null, noise = null, t0 = performance.now() / 1000, next = 0, on = false, vis = true;
   const now = () => (on ? ac.currentTime : performance.now() / 1000), rad = (i) => S * (.17 + .27 * (i + 1) / 3) - 8, per = (i) => beats[i] * 60 / bpm;
+  // La barra gira al ritmo del anillo exterior, que no se mueve; los demás rotan (en vueltas) para que cada punto pase bajo ella cuando suena.
+  const phases = () => { const t = Math.max(0, now() - t0); return beats.map((_, i) => (t / per(i)) % 1); }, turn = (ph, i) => ph[2] - ph[i];
 
   function hit(s, t) {
     const g = ac.createGain(); g.connect(bus);
@@ -60,23 +62,23 @@
     const r = cv.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * S - C, py = (e.clientY - r.top) / r.height * S - C, d = Math.hypot(px, py);
     let i = 0; for (let k = 1; k < 3; k++) if (Math.abs(rad(k) - d) < Math.abs(rad(i) - d)) i = k;
     if (Math.abs(rad(i) - d) > 50) return;
-    const n = grid * beats[i] / 4, f = (Math.round(((Math.atan2(py, px) + Math.PI / 2 + TAU) % TAU) / TAU * n) % n) / n, near = rings[i].filter((h) => Math.abs(h.f - f) < 1e-6);
+    const n = grid * beats[i] / 4, f = (Math.round((((Math.atan2(py, px) + Math.PI / 2) / TAU - turn(phases(), i)) % 1 + 1) % 1 * n) % n) / n, near = rings[i].filter((h) => Math.abs(h.f - f) < 1e-6);
     if (near.length) rings[i] = rings[i].filter((h) => !near.includes(h)); else { rings[i].push({ f, s: slot }); if (on) hit(slot, ac.currentTime); }
     press('[data-tpl]', null); link(); draw();
   });
 
   const at = (r, f) => [C + Math.cos(f * TAU - Math.PI / 2) * r, C + Math.sin(f * TAU - Math.PI / 2) * r], dot = (p, r, c) => { x.fillStyle = c; x.beginPath(); x.arc(p[0], p[1], r, 0, TAU); x.fill(); };
   function draw() {
-    const t = Math.max(0, now() - t0), ph = beats.map((_, i) => (t / per(i)) % 1); x.clearRect(0, 0, S, S);
+    const ph = phases(), poly = beats.some((b) => b !== beats[0]); x.clearRect(0, 0, S, S);
     let kick = 0;
     rings.forEach((r, i) => {
-      const R = rad(i), n = grid * beats[i] / 4, fl = (h) => { const a = (ph[i] - h.f + 1) % 1 * per(i); return Math.exp(-a / .18); };
+      const R = rad(i), q = turn(ph, i), n = grid * beats[i] / 4, fl = (h) => { const a = (ph[i] - h.f + 1) % 1 * per(i); return Math.exp(-a / .18); };
       x.strokeStyle = 'rgba(170,178,200,.35)'; x.lineWidth = 2.5; x.beginPath(); x.arc(C, C, R, 0, TAU); x.stroke();
-      for (let k = 0; k < n; k++) dot(at(R, k / n), k % (n / beats[i]) ? 2.5 : 5, 'rgba(210,216,234,.45)');
-      for (let s = 0; s < 6; s++) { const hs = r.filter((h) => h.s === s).sort((a, b) => a.f - b.f); if (hs.length < 2) continue; const g = Math.max(...hs.map(fl)); x.globalAlpha = .5 + .5 * g; x.strokeStyle = COL[s]; x.lineWidth = 3 + 4 * g; x.lineJoin = 'round'; x.beginPath(); hs.forEach((h, k) => x[k ? 'lineTo' : 'moveTo'](...at(R, h.f))); x.closePath(); x.stroke(); x.globalAlpha = 1; }
-      for (const h of r) { const g = fl(h), p = at(R, h.f); if (h.s === 0) kick = Math.max(kick, g); x.globalAlpha = .22 + .3 * g; dot(p, 26 + 26 * g, COL[h.s]); x.globalAlpha = 1; dot(p, 13 + 8 * g, COL[h.s]); if (g > .05) dot(p, 13 * g, `rgba(255,255,255,${g})`); }
+      for (let k = 0; k < n; k++) dot(at(R, k / n + q), poly && !k ? 7 : k % (n / beats[i]) ? 2.5 : 5, poly && !k ? '#F2A65E' : 'rgba(210,216,234,.45)');
+      for (let s = 0; s < 6; s++) { const hs = r.filter((h) => h.s === s).sort((a, b) => a.f - b.f); if (hs.length < 2) continue; const g = Math.max(...hs.map(fl)); x.globalAlpha = .5 + .5 * g; x.strokeStyle = COL[s]; x.lineWidth = 3 + 4 * g; x.lineJoin = 'round'; x.beginPath(); hs.forEach((h, k) => x[k ? 'lineTo' : 'moveTo'](...at(R, h.f + q))); x.closePath(); x.stroke(); x.globalAlpha = 1; }
+      for (const h of r) { const g = fl(h), p = at(R, h.f + q); if (h.s === 0) kick = Math.max(kick, g); x.globalAlpha = .22 + .3 * g; dot(p, 26 + 26 * g, COL[h.s]); x.globalAlpha = 1; dot(p, 13 + 8 * g, COL[h.s]); if (g > .05) dot(p, 13 * g, `rgba(255,255,255,${g})`); }
     });
-    x.strokeStyle = '#F5F7FC'; x.lineWidth = 6; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(...at(80, ph[0])); ph.forEach((p, i) => x.lineTo(...at(rad(i), p))); x.lineTo(...at(rad(2) + 26, ph[2])); x.stroke();
+    x.strokeStyle = '#F5F7FC'; x.lineWidth = 6; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(...at(80, ph[2])); x.lineTo(...at(rad(2) + 26, ph[2])); x.stroke();
     const r = 68 * (1 + .1 * kick), g = x.createRadialGradient(C - r * .3, C - r * .35, 0, C - r * .3, C - r * .35, r * 1.35); g.addColorStop(0, '#FFE3B8'); g.addColorStop(.45, '#E39A52'); g.addColorStop(1, '#6E421E');
     x.globalAlpha = .16 + .2 * kick; dot([C, C], r * 1.8, '#F2A65E'); x.globalAlpha = 1; dot([C, C], r, g);
   }
