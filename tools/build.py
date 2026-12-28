@@ -277,8 +277,14 @@ def kp_body(i):
     sp = lambda s, w, h, s2="": f'<canvas data-s="{s}"{f" data-s2={s2}" if s2 else ""} width="{w}" height="{h}" aria-hidden="true"></canvas>'
     clips = "".join(f"<figure>{video(f'/knifepi/video/{c}.mp4', f'/knifepi/video/{c}.webp', t[i])}<figcaption>{e(t[i])}</figcaption></figure>" for c, t in KP["clips"])
     zones = "".join(f'<li data-floor="{z["floor"]}"><h3>{n3(z["name"])}</h3><p>{n3(z["desc"])}</p></li>' for z in KPD["zones"])
-    bosses = "".join(f'<li>{sp(b["sprite"], 128, 160)}<h3>{n3(b["name"])}</h3></li>' for b in KPD["bosses"])
-    arms = lambda k: "".join(f'<li>{sp(w["icon"], 60, 60)}{n3(w["name"])}</li>' for w in KPD[k])
+    # todos los jefes a la misma escala, como en el juego: se dibujan a x3 y se ven a x1,5
+    def boss(b):
+        w, h = KPD["sprites"][b["sprite"]][2:]
+        big = ' class="big"' if w > 100 else ""
+        cv = sp(b["sprite"], w * 3, h * 3).replace("<canvas ", f'<canvas style="width:{w * 1.5:g}px" ')
+        return f'<li{big}>{cv}<h3>{n3(b["name"])}</h3></li>'
+    bosses = "".join(map(boss, KPD["bosses"]))
+    arms = lambda k: "".join(f'<li>{sp(w["icon"], 60, 60).replace("<canvas ", '<canvas data-k="2" ')}{n3(w["name"])}</li>' for w in KPD[k])
     heroes = "".join(f'<li>{sp(h["sprite"] + "_idle_r_0", 72, 88, h["sprite"] + "_idle_r_1")}<div><h3>{n3(h["name"])}</h3><p>{n3(h["desc"])}</p></div></li>' for h in KPD["heroes"])
     radio = "".join(f"<p>{n3(r)}</p>" for r in KPD["radio"])
     return f"""<section class="band"><div class="wrap"><div class="split"><h2>{e(KP['clips_t'][i])}</h2><p>{e(KP['clips_p'][i])}</p></div><div class="clips">{clips}</div></div></section>
@@ -356,7 +362,7 @@ def sitemap():
 
 
 def main():
-    need = {"sprites": KPD["sprites"], "bosses": [b["sprite"] for b in KPD["bosses"]]}
+    need = {"sprites": KPD["sprites"], "bosses": [b["sprite"] for b in KPD["bosses"] if KPD["sprites"][b["sprite"]][3] <= 110]}  # la Reina Zombi taparía el titular de la portada
     (WEB / "knifepi/sprites.js").write_text("// Lo genera tools/build.py desde data.js.\nwindow.KP=" + json.dumps(need, separators=(",", ":")) + ";\n")
     for i in range(3):
         for slug in [""] + SLUGS:
