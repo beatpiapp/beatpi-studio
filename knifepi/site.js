@@ -4,10 +4,10 @@ const S = window.KP.sprites;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sheet = new Image();
 
-// cada <canvas data-s="sprite"> con su dibujo, a escala entera y con los pies abajo
+// cada <canvas data-s="sprite"> con su dibujo, a escala entera (data-k la fija: el grupo guarda la proporción) y con los pies abajo
 function paint(c) {
   const g = c.getContext('2d'), w = c.width, h = c.height; g.imageSmoothingEnabled = false;
-  const draw = (n) => { const r = S[n]; if (!r) return; const k = Math.max(1, Math.floor(Math.min(w / r[2], h / r[3])));
+  const draw = (n) => { const r = S[n]; if (!r) return; const k = +c.dataset.k || Math.max(1, Math.floor(Math.min(w / r[2], h / r[3])));
     g.clearRect(0, 0, w, h); g.drawImage(sheet, r[0], r[1], r[2], r[3], Math.round((w - r[2] * k) / 2), h - r[3] * k, r[2] * k, r[3] * k); };
   draw(c.dataset.s);
   if (c.dataset.s2 && !reduce) { let f = 0; setInterval(() => { f ^= 1; draw(f ? c.dataset.s2 : c.dataset.s); }, 420 + Math.random() * 120); }

@@ -284,7 +284,7 @@ def kp_body(i):
         cv = sp(b["sprite"], w * 3, h * 3).replace("<canvas ", f'<canvas style="width:{w * 1.5:g}px" ')
         return f'<li{big}>{cv}<h3>{n3(b["name"])}</h3></li>'
     bosses = "".join(map(boss, KPD["bosses"]))
-    arms = lambda k: "".join(f'<li>{sp(w["icon"], 60, 60)}{n3(w["name"])}</li>' for w in KPD[k])
+    arms = lambda k: "".join(f'<li>{sp(w["icon"], 60, 60).replace("<canvas ", '<canvas data-k="2" ')}{n3(w["name"])}</li>' for w in KPD[k])
     heroes = "".join(f'<li>{sp(h["sprite"] + "_idle_r_0", 72, 88, h["sprite"] + "_idle_r_1")}<div><h3>{n3(h["name"])}</h3><p>{n3(h["desc"])}</p></div></li>' for h in KPD["heroes"])
     radio = "".join(f"<p>{n3(r)}</p>" for r in KPD["radio"])
     return f"""<section class="band"><div class="wrap"><div class="split"><h2>{e(KP['clips_t'][i])}</h2><p>{e(KP['clips_p'][i])}</p></div><div class="clips">{clips}</div></div></section>
